@@ -1,0 +1,573 @@
+
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docker-compose build
+HostA uses an image, skipping
+Host1 uses an image, skipping
+Host2 uses an image, skipping
+Host3 uses an image, skipping
+Building Router
+Step 1/2 : FROM handsonsecurity/seed-ubuntu:large
+large: Pulling from handsonsecurity/seed-ubuntu
+da7391352a9b: Pulling fs layer
+14428a6d4bcd: Pulling fs layer
+da7391352a9b: Downloading [>                                                  ] da7391352a9b: Downloading [=>                                                 ] da7391352a9b: Downloading [==>                                                ] da7391352a9b: Downloading [===>                                               ] da7391352a9b: Pull complete
+14428a6d4bcd: Pull complete
+2c2d948710f2: Pull complete
+b5e99359ad22: Pull complete
+3d2251ac1552: Pull complete
+1059cf087055: Pull complete
+b2afee800091: Pull complete
+c2ff2446bab7: Pull complete
+4c584b5784bd: Pull complete
+Digest: sha256:41efab02008f016a7936d9cadfbe8238146d07c1c12b39cd63c3e73a0297c07a
+Status: Downloaded newer image for handsonsecurity/seed-ubuntu:large
+ ---> cecb04fbf1dd
+Step 2/2 : RUN apt-get update     && apt-get install -y kmod      && apt-get clean
+ ---> Running in de3f07bddf81
+Get:1 http://archive.ubuntu.com/ubuntu focal InRelease [265 kB]
+Get:2 http://security.ubuntu.com/ubuntu focal-security InRelease [128 kB]
+Get:3 http://archive.ubuntu.com/ubuntu focal-updates InRelease [128 kB]
+Get:4 http://archive.ubuntu.com/ubuntu focal-backports InRelease [128 kB]
+Get:5 http://archive.ubuntu.com/ubuntu focal/universe amd64 Packages [11.3 MB]
+Get:6 http://security.ubuntu.com/ubuntu focal-security/universe amd64 Packages [1300 kB]
+Get:7 http://archive.ubuntu.com/ubuntu focal/restricted amd64 Packages [33.4 kB]
+Get:8 http://archive.ubuntu.com/ubuntu focal/multiverse amd64 Packages [177 kB]
+Get:9 http://archive.ubuntu.com/ubuntu focal/main amd64 Packages [1275 kB]
+Get:10 http://archive.ubuntu.com/ubuntu focal-updates/universe amd64 Packages [1588 kB]
+Get:11 http://archive.ubuntu.com/ubuntu focal-updates/restricted amd64 Packages [4904 kB]
+Get:12 http://archive.ubuntu.com/ubuntu focal-updates/multiverse amd64 Packages [36.2 kB]
+Get:13 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 Packages [4850 kB]
+Get:14 http://security.ubuntu.com/ubuntu focal-security/restricted amd64 Packages [4710 kB]
+Get:15 http://archive.ubuntu.com/ubuntu focal-backports/main amd64 Packages [54.7 kB]
+Get:16 http://archive.ubuntu.com/ubuntu focal-backports/universe amd64 Packages [28.4 kB]
+Get:17 http://security.ubuntu.com/ubuntu focal-security/main amd64 Packages [4368 kB]
+Get:18 http://security.ubuntu.com/ubuntu focal-security/multiverse amd64 Packages [32.5 kB]
+Fetched 35.3 MB in 11s (3079 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libkmod2
+The following NEW packages will be installed:
+  kmod libkmod2
+0 upgraded, 2 newly installed, 0 to remove and 126 not upgraded.
+Need to get 140 kB of archives.
+After this operation, 407 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 libkmod2 amd64 27-1ubuntu2.1 [45.3 kB]
+Get:2 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 kmod amd64 27-1ubuntu2.1 [94.8 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 140 kB in 0s (423 kB/s)
+Selecting previously unselected package libkmod2:amd64.
+(Reading database ... 10754 files and directories currently installed.)
+Preparing to unpack .../libkmod2_27-1ubuntu2.1_amd64.deb ...
+Unpacking libkmod2:amd64 (27-1ubuntu2.1) ...
+Selecting previously unselected package kmod.
+Preparing to unpack .../kmod_27-1ubuntu2.1_amd64.deb ...
+Unpacking kmod (27-1ubuntu2.1) ...
+Setting up libkmod2:amd64 (27-1ubuntu2.1) ...
+Setting up kmod (27-1ubuntu2.1) ...
+Processing triggers for libc-bin (2.31-0ubuntu9.1) ...
+Removing intermediate container de3f07bddf81
+ ---> 9826af97485c
+
+Successfully built 9826af97485c
+Successfully tagged seed-router-image:latest
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docker-compose up -d^C
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docker-compose up -d
+Creating network "net-10.9.0.0" with the default driver
+Creating network "net-192.168.60.0" with the default driver
+Creating host3-192.168.60.7 ... done
+Creating host1-192.168.60.5 ... done
+Creating hostA-10.9.0.5     ... done
+Creating seed-router        ... done
+Creating host2-192.168.60.6 ... done
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ dockps
+2d46d2111315  host2-192.168.60.6
+b89b2c3e8a8e  host1-192.168.60.5
+ac19ad7e4e6b  hostA-10.9.0.5
+6f1ecb1aea27  seed-router
+fa069bd926f2  host3-192.168.60.7
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ cd ~/Downloads/Labsetup/packet_filter
+bash: cd: /home/seed/Downloads/Labsetup/packet_filter: No such file or directory
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ make
+make: *** No targets specified and no makefile found.  Stop.
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ cd ~/Downloads/Labsetup/packet_filter
+bash: cd: /home/seed/Downloads/Labsetup/packet_filter: No such file or directory
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ ls -la
+total 24
+drwxrwxr-x 5 seed seed 4096 Nov  4  2021 .
+drwxr-xr-x 5 seed seed 4096 Nov 21 06:35 ..
+-rw-rw-r-- 1 seed seed 3014 Nov  4  2021 docker-compose.yml
+drwxrwxr-x 4 seed seed 4096 Jan 15  2021 Files
+drwxrwxr-x 2 seed seed 4096 Oct 22  2021 router
+drwxrwxr-x 2 seed seed 4096 Jan 15  2021 volumes
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ cd Files/packet_filter
+[11/21/26]seed@VM:~/.../packet_filter$ ls -la
+total 20
+drwxrwxr-x 2 seed seed 4096 Mar 14  2022 .
+drwxrwxr-x 4 seed seed 4096 Jan 15  2021 ..
+-rw-rw-r-- 1 seed seed   44 Jan 11  2021 .gitignore
+-rw-rw-r-- 1 seed seed  236 Jan 13  2021 Makefile
+-rw-rw-r-- 1 seed seed 2746 Jan 13  2021 seedFilter.c
+[11/21/26]seed@VM:~/.../packet_filter$ make
+make -C /lib/modules/5.4.0-54-generic/build M=/home/seed/Downloads/Labsetup_Firewall/Files/packet_filter modules
+make[1]: Entering directory '/usr/src/linux-headers-5.4.0-54-generic'
+  CC [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/seedFilter.o
+  Building modules, stage 2.
+  MODPOST 1 modules
+  CC [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/seedFilter.mod.o
+  LD [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/seedFilter.ko
+make[1]: Leaving directory '/usr/src/linux-headers-5.4.0-54-generic'
+[11/21/26]seed@VM:~/.../packet_filter$ modinfo hello.ko
+modinfo: ERROR: Module hello.ko not found.
+[11/21/26]seed@VM:~/.../packet_filter$ ls -l *.ko
+-rw-rw-r-- 1 seed seed 7088 Nov 21 07:12 seedFilter.ko
+[11/21/26]seed@VM:~/.../packet_filter$ modinfo seedFilter.ko
+filename:       /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/seedFilter.ko
+license:        GPL
+srcversion:     8CB14F1526B73BC2023D30A
+depends:        
+retpoline:      Y
+name:           seedFilter
+vermagic:       5.4.0-54-generic SMP mod_unload 
+[11/21/26]seed@VM:~/.../packet_filter$ cat << 'EOF' > hello.c
+> #include <linux/module.h>
+> #include <linux/kernel.h>
+> 
+> int initialization(void) {
+>     printk(KERN_INFO "Hello World!\n");
+>     return 0;
+> }
+> 
+> void cleanup(void) {
+>     printk(KERN_INFO "Bye-bye World!.\n");
+> }
+> 
+> module_init(initialization);
+> module_exit(cleanup);
+> EOF
+[11/21/26]seed@VM:~/.../packet_filter$ echo "obj-m += hello.o" >> Makefile
+[11/21/26]seed@VM:~/.../packet_filter$ make
+make -C /lib/modules/5.4.0-54-generic/build M=/home/seed/Downloads/Labsetup_Firewall/Files/packet_filter modules
+make[1]: Entering directory '/usr/src/linux-headers-5.4.0-54-generic'
+  CC [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/hello.o
+  Building modules, stage 2.
+  MODPOST 2 modules
+WARNING: modpost: missing MODULE_LICENSE() in /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/hello.o
+see include/linux/module.h for more information
+  CC [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/hello.mod.o
+  LD [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/hello.ko
+make[1]: Leaving directory '/usr/src/linux-headers-5.4.0-54-generic'
+[11/21/26]seed@VM:~/.../packet_filter$ \modinfo hello.ko
+filename:       /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/hello.ko
+srcversion:     75A5408065DE2CED836C338
+depends:        
+retpoline:      Y
+name:           hello
+vermagic:       5.4.0-54-generic SMP mod_unload 
+[11/21/26]seed@VM:~/.../packet_filter$ sudo insmod hello.ko
+[11/21/26]seed@VM:~/.../packet_filter$ dmesg | tail -n 5
+[ 1351.907490] br-0ee19578db5e: port 3(vethe8afcb0) entered forwarding state
+[ 2750.803735] hello: module license 'unspecified' taints kernel.
+[ 2750.803738] Disabling lock debugging due to kernel taint
+[ 2750.803877] hello: module verification failed: signature and/or required key missing - tainting kernel
+[ 2750.806152] Hello World!
+[11/21/26]seed@VM:~/.../packet_filter$ sudo rmmod hello
+[11/21/26]seed@VM:~/.../packet_filter$ dmesg | tail -n 5
+[ 2750.803735] hello: module license 'unspecified' taints kernel.
+[ 2750.803738] Disabling lock debugging due to kernel taint
+[ 2750.803877] hello: module verification failed: signature and/or required key missing - tainting kernel
+[ 2750.806152] Hello World!
+[ 2750.835544] Bye-bye World!.
+[11/21/26]seed@VM:~/.../packet_filter$ sudo insmod seedFilter.ko
+[11/21/26]seed@VM:~/.../packet_filter$ lsmod | grep seedFilter
+seedFilter             16384  0
+[11/21/26]seed@VM:~/.../packet_filter$ dig @8.8.8.8 www.example.com
+
+; <<>> DiG 9.16.1-Ubuntu <<>> @8.8.8.8 www.example.com
+; (1 server found)
+;; global options: +cmd
+;; connection timed out; no servers could be reached
+
+[11/21/26]seed@VM:~/.../packet_filter$ dig @1.1.1.1 www.example.com +short
+104.20.23.154
+172.66.147.243
+[11/21/26]seed@VM:~/.../packet_filter$ dmesg | tail -n 10
+[ 3057.465922] *** LOCAL_OUT
+[ 3057.465924]     127.0.0.1  --> 127.0.0.53 (UDP)
+[ 3057.466289] *** LOCAL_OUT
+[ 3057.466291]     10.0.2.15  --> 172.20.10.1 (UDP)
+[ 3057.569072] *** LOCAL_OUT
+[ 3057.569075]     127.0.0.53  --> 127.0.0.1 (UDP)
+[ 3057.809398] *** LOCAL_OUT
+[ 3057.809400]     127.0.0.1  --> 127.0.0.53 (UDP)
+[ 3057.809756] *** LOCAL_OUT
+[ 3057.809757]     127.0.0.53  --> 127.0.0.1 (UDP)
+[11/21/26]seed@VM:~/.../packet_filter$ sudo rmmod seedFilter
+[11/21/26]seed@VM:~/.../packet_filter$ ping -c 1 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=55.2 ms
+
+--- 8.8.8.8 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 55.182/55.182/55.182/0.000 ms
+[11/21/26]seed@VM:~/.../packet_filter$ dmesg | tail -n 6
+[ 3057.569075]     127.0.0.53  --> 127.0.0.1 (UDP)
+[ 3057.809398] *** LOCAL_OUT
+[ 3057.809400]     127.0.0.1  --> 127.0.0.53 (UDP)
+[ 3057.809756] *** LOCAL_OUT
+[ 3057.809757]     127.0.0.53  --> 127.0.0.1 (UDP)
+[ 3108.847522] The filters are being removed.
+[11/21/26]seed@VM:~/.../packet_filter$ # Inside hostA (10.9.0.5):
+[11/21/26]seed@VM:~/.../packet_filter$ ping -c 2 10.9.0.1
+PING 10.9.0.1 (10.9.0.1) 56(84) bytes of data.
+64 bytes from 10.9.0.1: icmp_seq=1 ttl=64 time=0.074 ms
+64 bytes from 10.9.0.1: icmp_seq=2 ttl=64 time=0.102 ms
+
+--- 10.9.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1009ms
+rtt min/avg/max/mdev = 0.074/0.088/0.102/0.014 ms
+[11/21/26]seed@VM:~/.../packet_filter$ # Inside hostA (10.9.0.5):
+[11/21/26]seed@VM:~/.../packet_filter$ telnet 10.9.0.1
+Trying 10.9.0.1...
+Connected to 10.9.0.1.
+Escape character is '^]'.
+Ubuntu 20.04.1 LTS
+VM login: 
+Login timed out after 60 seconds.
+Connection closed by foreign host.
+[11/21/26]seed@VM:~/.../packet_filter$ cat << 'EOF' > seedFilter.c
+> #include <linux/kernel.h>
+> #include <linux/module.h>
+> #include <linux/netfilter.h>
+> #include <linux/netfilter_ipv4.h>
+> #include <linux/ip.h>
+> #include <linux/tcp.h>
+> #include <linux/udp.h>
+> #include <linux/icmp.h>
+> #include <linux/inet.h>
+> 
+> MODULE_LICENSE("GPL");
+> 
+> static struct nf_hook_ops hooks[5];
+> 
+> unsigned int printInfo(void *priv, struct sk_buff *skb,
+>                        const struct nf_hook_state *state)
+> {
+>     struct iphdr *iph = ip_hdr(skb);
+>     char *hook_name;
+> 
+>     switch (state->hook) {
+>         case NF_INET_PRE_ROUTING:  hook_name = "PRE_ROUTING";  break;
+>         case NF_INET_LOCAL_IN:    hook_name = "LOCAL_IN";     break;
+>         case NF_INET_FORWARD:     hook_name = "FORWARD";      break;
+>         case NF_INET_LOCAL_OUT:   hook_name = "LOCAL_OUT";    break;
+>         case NF_INET_POST_ROUTING: hook_name = "POST_ROUTING"; break;
+>         default:                  hook_name = "UNKNOWN";      break;
+>     }
+> 
+>     if (iph) {
+>         printk(KERN_INFO "*** [%s] %pI4 --> %pI4\n",
+>                hook_name, &(iph->saddr), &(iph->daddr));
+>     }
+>     return NF_ACCEPT;
+> }
+> 
+> int registerFilter(void) {
+>     int i;
+>     printk(KERN_INFO "Registering all 5 Netfilter hooks.\n");
+>     for (i = 0; i < 5; i++) {
+>         hooks[i].hook = printInfo;
+>         hooks[i].hooknum = i;
+>         hooks[i].pf = PF_INET;
+>         hooks[i].priority = NF_IP_PRI_FIRST;
+>         nf_register_net_hook(&init_net, &hooks[i]);
+>     }
+>     return 0;
+> }
+> 
+> void removeFilter(void) {
+>     int i;
+>     printk(KERN_INFO "Removing all 5 Netfilter hooks.\n");
+>     for (i = 0; i < 5; i++) {
+>         nf_unregister_net_hook(&init_net, &hooks[i]);
+>     }
+> }
+> 
+> module_init(registerFilter);
+> module_exit(removeFilter);
+> EOF
+[11/21/26]seed@VM:~/.../packet_filter$ 
+[11/21/26]seed@VM:~/.../packet_filter$ make
+make -C /lib/modules/5.4.0-54-generic/build M=/home/seed/Downloads/Labsetup_Firewall/Files/packet_filter modules
+make[1]: Entering directory '/usr/src/linux-headers-5.4.0-54-generic'
+  CC [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/seedFilter.o
+  Building modules, stage 2.
+  MODPOST 2 modules
+WARNING: modpost: missing MODULE_LICENSE() in /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/hello.o
+see include/linux/module.h for more information
+  CC [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/seedFilter.mod.o
+  LD [M]  /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/seedFilter.ko
+make[1]: Leaving directory '/usr/src/linux-headers-5.4.0-54-generic'
+[11/21/26]seed@VM:~/.../packet_filter$ sudo insmod seedFilter.ko
+[11/21/26]seed@VM:~/.../packet_filter$ lsmod | grep seedFilter
+seedFilter             16384  0
+[11/21/26]seed@VM:~/.../packet_filter$ ping -c 1 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=190 ms
+
+--- 8.8.8.8 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 190.183/190.183/190.183/0.000 ms
+[11/21/26]seed@VM:~/.../packet_filter$ dmesg | tail -n 8
+[ 3830.644575] *** [PRE_ROUTING] 142.251.43.10 --> 10.0.2.15
+[ 3830.644972] *** [LOCAL_IN] 142.251.43.10 --> 10.0.2.15
+[ 3830.688460] *** [LOCAL_OUT] 10.0.2.15 --> 142.251.43.10
+[ 3830.688473] *** [POST_ROUTING] 10.0.2.15 --> 142.251.43.10
+[ 3849.102157] *** [LOCAL_OUT] 10.0.2.15 --> 8.8.8.8
+[ 3849.102185] *** [POST_ROUTING] 10.0.2.15 --> 8.8.8.8
+[ 3849.292319] *** [PRE_ROUTING] 8.8.8.8 --> 10.0.2.15
+[ 3849.292702] *** [LOCAL_IN] 8.8.8.8 --> 10.0.2.15
+[11/21/26]seed@VM:~/.../packet_filter$ sudo rmmod seedFilter
+[11/21/26]seed@VM:~/.../packet_filter$ make
+make -C /lib/modules/5.4.0-54-generic/build M=/home/seed/Downloads/Labsetup_Firewall/Files/packet_filter modules
+make[1]: Entering directory '/usr/src/linux-headers-5.4.0-54-generic'
+  Building modules, stage 2.
+  MODPOST 2 modules
+WARNING: modpost: missing MODULE_LICENSE() in /home/seed/Downloads/Labsetup_Firewall/Files/packet_filter/hello.o
+see include/linux/module.h for more information
+make[1]: Leaving directory '/usr/src/linux-headers-5.4.0-54-generic'
+[11/21/26]seed@VM:~/.../packet_filter$ sudo insmod seedFilter.ko
+[11/21/26]seed@VM:~/.../packet_filter$ lsmod | grep seedFilter
+seedFilter             16384  0
+[11/21/26]seed@VM:~/.../packet_filter$ dig @8.8.8.8 www.example.com
+
+; <<>> DiG 9.16.1-Ubuntu <<>> @8.8.8.8 www.example.com
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15800
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;www.example.com.		IN	A
+
+;; ANSWER SECTION:
+www.example.com.	300	IN	A	172.66.147.243
+www.example.com.	300	IN	A	104.20.23.154
+
+;; Query time: 132 msec
+;; SERVER: 8.8.8.8#53(8.8.8.8)
+;; WHEN: Sat Nov 21 07:48:32 EST 2026
+;; MSG SIZE  rcvd: 76
+
+[11/21/26]seed@VM:~/.../packet_filter$ dig @1.1.1.1 www.example.com +short
+104.20.23.154
+172.66.147.243
+[11/21/26]seed@VM:~/.../packet_filter$ dmesg | tail -n 10
+[ 4724.738054] *** [PRE_ROUTING] 172.20.10.1 --> 10.0.2.15
+[ 4724.738411] *** [LOCAL_IN] 172.20.10.1 --> 10.0.2.15
+[ 4740.757254] *** [LOCAL_OUT] 127.0.0.1 --> 127.0.0.1
+[ 4740.757272] *** [POST_ROUTING] 127.0.0.1 --> 127.0.0.1
+[ 4740.757292] *** [PRE_ROUTING] 127.0.0.1 --> 127.0.0.1
+[ 4740.757295] *** [LOCAL_IN] 127.0.0.1 --> 127.0.0.1
+[ 4740.757927] *** [LOCAL_OUT] 10.0.2.15 --> 1.1.1.1
+[ 4740.757934] *** [POST_ROUTING] 10.0.2.15 --> 1.1.1.1
+[ 4740.884017] *** [PRE_ROUTING] 1.1.1.1 --> 10.0.2.15
+[ 4740.884328] *** [LOCAL_IN] 1.1.1.1 --> 10.0.2.15
+[11/21/26]seed@VM:~/.../packet_filter$ sudo rmmod seedFilter
+[11/21/26]seed@VM:~/.../packet_filter$ ping -c 1 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=71.3 ms
+
+--- 8.8.8.8 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 71.303/71.303/71.303/0.000 ms
+[11/21/26]seed@VM:~/.../packet_filter$ dmesg | tail -n 6
+[ 4740.757295] *** [LOCAL_IN] 127.0.0.1 --> 127.0.0.1
+[ 4740.757927] *** [LOCAL_OUT] 10.0.2.15 --> 1.1.1.1
+[ 4740.757934] *** [POST_ROUTING] 10.0.2.15 --> 1.1.1.1
+[ 4740.884017] *** [PRE_ROUTING] 1.1.1.1 --> 10.0.2.15
+[ 4740.884328] *** [LOCAL_IN] 1.1.1.1 --> 10.0.2.15
+[ 4769.883041] Removing all 5 Netfilter hooks.
+[11/21/26]seed@VM:~/.../packet_filter$ # Inside hostA (10.9.0.5):
+[11/21/26]seed@VM:~/.../packet_filter$ ping -c 2 10.9.0.1
+PING 10.9.0.1 (10.9.0.1) 56(84) bytes of data.
+64 bytes from 10.9.0.1: icmp_seq=1 ttl=64 time=0.073 ms
+64 bytes from 10.9.0.1: icmp_seq=2 ttl=64 time=0.075 ms
+
+--- 10.9.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1004ms
+rtt min/avg/max/mdev = 0.073/0.074/0.075/0.001 ms
+[11/21/26]seed@VM:~/.../packet_filter$ # Inside hostA (10.9.0.5):
+[11/21/26]seed@VM:~/.../packet_filter$ telnet 10.9.0.1
+Trying 10.9.0.1...
+Connected to 10.9.0.1.
+Escape character is '^]'.
+Ubuntu 20.04.1 L
+[11/21/26]seed@VM:~/.../packet_filter$ docksh ac19
+root@ac19ad7e4e6b:/# ping -c 2 -W 2 10.9.0.1
+PING 10.9.0.1 (10.9.0.1) 56(84) bytes of data.
+
+--- 10.9.0.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1027ms
+
+root@ac19ad7e4e6b:/# telnet 10.9.0.1
+Trying 10.9.0.1...
+exit
+^C
+root@ac19ad7e4e6b:/# dmesg | tail -n 6
+[11359.998833] *** Dropping Incoming Telnet (Port 23) from 10.9.0.5
+[11362.015550] *** Dropping Incoming Telnet (Port 23) from 10.9.0.5
+[11366.274192] *** Dropping Incoming Telnet (Port 23) from 10.9.0.5
+[11374.471253] *** Dropping Incoming Telnet (Port 23) from 10.9.0.5
+[11390.605902] *** Dropping Incoming Telnet (Port 23) from 10.9.0.5
+[11423.645472] *** Dropping Incoming Telnet (Port 23) from 10.9.0.5
+
+[11/21/26]seed@VM:~/.../packet_filter$ sudo rmmod seedFilter
+[11/21/26]seed@VM:~/.../packet_filter$ docksh 6f1e
+root@6f1ecb1aea27:/# iptables -F
+root@6f1ecb1aea27:/# iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+root@6f1ecb1aea27:/# iptables -A OUTPUT -p icmp --icmp-type echo-reply -j ACCEPT
+root@6f1ecb1aea27:/# iptables -P INPUT DROP
+root@6f1ecb1aea27:/# iptables -P OUTPUT DROP
+root@6f1ecb1aea27:/# iptables -L -n -v
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 8
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 0
+
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docksh ac19
+root@ac19ad7e4e6b:/# ping -c 2 10.9.0.11
+PING 10.9.0.11 (10.9.0.11) 56(84) bytes of data.
+64 bytes from 10.9.0.11: icmp_seq=1 ttl=64 time=0.340 ms
+64 bytes from 10.9.0.11: icmp_seq=2 ttl=64 time=0.090 ms
+
+--- 10.9.0.11 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1018ms
+rtt min/avg/max/mdev = 0.090/0.215/0.340/0.125 ms
+root@ac19ad7e4e6b:/# telnet 10.9.0.11
+Trying 10.9.0.11...
+^C
+
+root@6f1ecb1aea27:/# iptables -L -n -v
+Chain INPUT (policy DROP 5 packets, 300 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    2   168 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 8
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    2   168 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 0
+
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docksh 6f1e
+root@6f1ecb1aea27:/# iptables -F
+root@6f1ecb1aea27:/# iptables -P FORWARD DROP
+root@6f1ecb1aea27:/# iptables -A FORWARD -i eth1 -o eth0 -p icmp --icmp-type echo-request -j ACCEPT
+root@6f1ecb1aea27:/# iptables -A FORWARD -i eth0 -o eth1 -p icmp --icmp-type echo-reply -j ACCEPT
+root@6f1ecb1aea27:/# exit
+exit
+
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docksh ac19
+root@ac19ad7e4e6b:/# ping -c 2 10.9.0.11
+PING 10.9.0.11 (10.9.0.11) 56(84) bytes of data.
+64 bytes from 10.9.0.11: icmp_seq=1 ttl=64 time=0.340 ms
+64 bytes from 10.9.0.11: icmp_seq=2 ttl=64 time=0.090 ms
+
+--- 10.9.0.11 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1018ms
+rtt min/avg/max/mdev = 0.090/0.215/0.340/0.125 ms
+root@ac19ad7e4e6b:/# telnet 10.9.0.11
+Trying 10.9.0.11...
+^C
+root@ac19ad7e4e6b:/# # MUST BE BLOCKED (100% packet loss):
+root@ac19ad7e4e6b:/# ping -c 2 -W 2 192.168.60.5
+PING 192.168.60.5 (192.168.60.5) 56(84) bytes of data.
+
+--- 192.168.60.5 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1001ms
+
+root@ac19ad7e4e6b:/# exit
+exit
+
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docksh b89b
+root@b89b2c3e8a8e:/# # MUST SUCCEED (Internal can ping outside):
+root@b89b2c3e8a8e:/# ping -c 2 10.9.0.5
+PING 10.9.0.5 (10.9.0.5) 56(84) bytes of data.
+64 bytes from 10.9.0.5: icmp_seq=1 ttl=63 time=0.236 ms
+64 bytes from 10.9.0.5: icmp_seq=2 ttl=63 time=0.227 ms
+
+--- 10.9.0.5 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1011ms
+rtt min/avg/max/mdev = 0.227/0.231/0.236/0.004 ms
+root@b89b2c3e8a8e:/# exit
+exit
+
+[11/21/26]seed@VM:~/.../packet_filter$ docksh 6f1e
+root@6f1ecb1aea27:/# # Flush FORWARD chain and enforce default DROP
+root@6f1ecb1aea27:/# iptables -F FORWARD
+root@6f1ecb1aea27:/# iptables -P FORWARD DROP
+root@6f1ecb1aea27:/# 
+root@6f1ecb1aea27:/# # Rule 1: Allow inbound Telnet traffic to Node 1 (192.168.60.5:23)
+root@6f1ecb1aea27:/# iptables -A FORWARD -i eth0 -o eth1 -p tcp -d 192.168.60.5 --dport 23 -j ACCEPT
+root@6f1ecb1aea27:/# 
+root@6f1ecb1aea27:/# # Rule 2: Allow outbound return replies from Node 1 (:23) back to outside
+root@6f1ecb1aea27:/# iptables -A FORWARD -i eth1 -o eth0 -p tcp -s 192.168.60.5 --sport 23 -j ACCEPT
+root@6f1ecb1aea27:/# 
+root@6f1ecb1aea27:/# # Verify active rules
+root@6f1ecb1aea27:/# iptables -L FORWARD -n -v
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     tcp  --  eth0   eth1    0.0.0.0/0            192.168.60.5         tcp dpt:23
+    0     0 ACCEPT     tcp  --  eth1   eth0    192.168.60.5         0.0.0.0/0            tcp spt:23
+root@6f1ecb1aea27:/# exit
+exit
+
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docksh ac19
+root@ac19ad7e4e6b:/# # Test 1: Telnet to Node 1 -> MUST SUCCEED (Login: seed / dees)
+root@ac19ad7e4e6b:/# telnet 192.168.60.5
+Trying 192.168.60.5...
+Connected to 192.168.60.5.
+Escape character is '^]'.
+Ubuntu 20.04.1 LTS
+b89b2c3e8a8e login: ^CConnection closed by foreign host.
+root@ac19ad7e4e6b:/# # Test 2: Telnet to Node 2 -> MUST TIMEOUT / FAIL (Press Ctrl+C if stuck)
+root@ac19ad7e4e6b:/# telnet 192.168.60.6
+Trying 192.168.60.6...
+^C
+root@ac19ad7e4e6b:/# exit
+exit
+
+[11/21/26]seed@VM:~/.../Labsetup_Firewall$ docksh b89b
+root@b89b2c3e8a8e:/# # Test 3: Telnet outside to hostA -> MUST TIMEOUT / FAIL (Egress blocked)
+root@b89b2c3e8a8e:/# telnet 10.9.0.5
+Trying 10.9.0.5...
+^C
+root@b89b2c3e8a8e:/# # Test 4: Telnet internally to host2 -> MUST SUCCEED
+root@b89b2c3e8a8e:/# telnet 192.168.60.6
+Trying 192.168.60.6...
+Connected to 192.168.60.6.
+Escape character is '^]'.
+Ubuntu 20.04.1 LTS
+2d46d2111315 login: ^CConnection closed by foreign host.
+root@b89b2c3e8a8e:/# exit
+exit
+
+[11/21/26]seed@VM:~/.../packet_filter$ docksh 6f1e
+root@6f1ecb1aea27:/# conntrack -L -p udp
+udp      17 6 src=10.9.0.5 dst=192.168.60.5 sport=38888 dport=9090 [UNREPLIED] src=192.168.60.5 dst=10.9.0.5 sport=9090 dport=38888 mark=0 use=1
+conntrack v1.4.5 (conntrack-tools): 1 flow entries have been shown.
+root@6f1ecb1aea27:/# conntrack -L -p tcp
+tcp      6 431989 ESTABLISHED src=10.9.0.5 dst=192.168.60.5 sport=42726 dport=23 src=192.168.60.5 dst=10.9.0.5 sport=23 dport=42726 [ASSURED] mark=0 use=1
+conntrack v1.4.5 (conntrack-tools): 1 flow entries have been shown.
+root@6f1ecb1aea27:/# 

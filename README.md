@@ -66,11 +66,11 @@ CONTAINER USER SPACE
 
 | Lab Module | Security Topic | Implementation Type | Official SEED Reference | Host Domain Mapping | Precise Validation Status |
 |------------|----------------|---------------------|-------------------------|---------------------|---------------------------|
-| [`labs/01-sql-injection`](seed-web-security-docker/labs/01-sql-injection/README.md) | SQL Injection | Official SEED source adapted for Docker | [SEED SQLi Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Web_SQL_Injection/) | `www.seed-server.com:10080` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
-| [`labs/02-xss`](seed-web-security-docker/labs/02-xss/README.md) | Cross-Site Scripting | Official SEED source adapted for Docker | [SEED XSS Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Web_XSS_Elgg/) | `www.seed-server.com:10081` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
-| [`labs/03-csrf`](seed-web-security-docker/labs/03-csrf/README.md) | Cross-Site Request Forgery | Official SEED source adapted for Docker | [SEED CSRF Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Web_CSRF_Elgg/) | `www.seed-server.com:10082`<br>`www.attacker32.com:10083` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
-| [`labs/04-clickjacking`](seed-web-security-docker/labs/04-clickjacking/README.md) | Clickjacking UI Redress | Official SEED source adapted for Docker | [SEED Clickjacking Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Web_Clickjacking/) | `www.cjlab.com:10084`<br>`www.cjlab-attacker.com:10085` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
-| [`labs/05-shellshock`](seed-web-security-docker/labs/05-shellshock/README.md) | Shellshock CGI (CVE-2014-6271) | Official SEED source adapted for Docker | [SEED Shellshock Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Shellshock/) | `localhost:10086/cgi-bin/vul.cgi` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
+| [`labs/01-sql-injection`](lab/seed-web-security-docker/labs/01-sql-injection/README.md) | SQL Injection | Official SEED source adapted for Docker | [SEED SQLi Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Web_SQL_Injection/) | `www.seed-server.com:10080` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
+| [`labs/02-xss`](lab/seed-web-security-docker/labs/02-xss/README.md) | Cross-Site Scripting | Official SEED source adapted for Docker | [SEED XSS Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Web_XSS_Elgg/) | `www.seed-server.com:10081` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
+| [`labs/03-csrf`](lab/seed-web-security-docker/labs/03-csrf/README.md) | Cross-Site Request Forgery | Official SEED source adapted for Docker | [SEED CSRF Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Web_CSRF_Elgg/) | `www.seed-server.com:10082`<br>`www.attacker32.com:10083` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
+| [`labs/04-clickjacking`](lab/seed-web-security-docker/labs/04-clickjacking/README.md) | Clickjacking UI Redress | Official SEED source adapted for Docker | [SEED Clickjacking Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Web_Clickjacking/) | `www.cjlab.com:10084`<br>`www.cjlab-attacker.com:10085` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
+| [`labs/05-shellshock`](lab/seed-web-security-docker/labs/05-shellshock/README.md) | Shellshock CGI (CVE-2014-6271) | Official SEED source adapted for Docker | [SEED Shellshock Manual](https://seedsecuritylabs.org/Labs_20.04/Web/Shellshock/) | `localhost:10086/cgi-bin/vul.cgi` | `TASK-TESTED`<br>`BUILD-VALIDATED` |
 
 ---
 
@@ -93,13 +93,13 @@ Before launching containers, run the interactive environment diagnostic doctor s
 **Windows PowerShell:**
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-.\seed-web-security-docker\scripts\doctor.ps1
+.\lab\seed-web-security-docker\scripts\doctor.ps1
 ```
 
 **Linux / WSL2 Bash:**
 ```bash
-chmod +x seed-web-security-docker/scripts/doctor.sh
-./seed-web-security-docker/scripts/doctor.sh
+chmod +x lab/seed-web-security-docker/scripts/doctor.sh
+./lab/seed-web-security-docker/scripts/doctor.sh
 ```
 
 ---
@@ -144,7 +144,7 @@ EOF
 
 ## 6. The 3-Layer Operational Learning Sequence
 
-Every laboratory follows a consistent 3-Layer workflow outlined in [`docs/common-workflow.md`](seed-web-security-docker/docs/common-workflow.md):
+Every laboratory follows a consistent 3-Layer workflow outlined in [`docs/common-workflow.md`](lab/seed-web-security-docker/docs/common-workflow.md):
 
 ### Layer 1 — Docker Commands (Executed on Host Terminal)
 
@@ -152,7 +152,7 @@ Navigate to the target lab directory and run Docker lifecycle commands:
 
 ```powershell
 # Example: Navigating to Lab 01 (SQL Injection)
-cd seed-web-security-docker\labs\01-sql-injection
+cd lab\seed-web-security-docker\labs\01-sql-injection
 
 # 1. Build container images from local Dockerfiles and launch containers
 docker compose up -d --build
@@ -259,55 +259,54 @@ exit
 
 ```
 cyber_security/
-├── README.md                                                 Global root repository entry point
-├── LICENSE                                                   [MIT Open Source License](LICENSE)
-├── SECURITY.md                                               [Security Policy & Scope](SECURITY.md)
-├── CODE_OF_CONDUCT.md                                        [Community Code of Conduct](CODE_OF_CONDUCT.md)
-├── CONTRIBUTING.md                                           [Contribution Guidelines](CONTRIBUTING.md)
-├── CHANGELOG.md                                              [Project Release History](CHANGELOG.md)
-├── .github/workflows/
-│   ├── markdown-validation.yml                               [Markdown Validation CI](.github/workflows/markdown-validation.yml)
-│   └── docker-validation.yml                                 [Docker Compose CI](.github/workflows/docker-validation.yml)
-└── seed-web-security-docker/
-    ├── README.md                                             [Primary Suite README](seed-web-security-docker/README.md)
-    ├── docs/
-    │   ├── common-workflow.md                                [3-Layer 14-Step Workflow](seed-web-security-docker/docs/common-workflow.md)
-    │   ├── troubleshooting.md                                [3-Level Diagnostics Guide](seed-web-security-docker/docs/troubleshooting.md)
-    │   ├── container-vs-linux-vm.md                          [Docker vs Linux VM Comparison](seed-web-security-docker/docs/container-vs-linux-vm.md)
-    │   ├── lectures-and-references.md                        [Official References & Lecture Map](seed-web-security-docker/docs/lectures-and-references.md)
-    │   ├── docker/
-    │   │   ├── 01-docker-basics.md                           [Docker Core Concepts](seed-web-security-docker/docs/docker/01-docker-basics.md)
-    │   │   ├── 02-images-and-containers.md                   [Image Layers & Containers](seed-web-security-docker/docs/docker/02-images-and-containers.md)
-    │   │   ├── 03-networks.md                                [Bridge Networking & Host Mappings](seed-web-security-docker/docs/docker/03-networks.md)
-    │   │   ├── 04-volumes.md                                 [Volume Persistence & Database Resets](seed-web-security-docker/docs/docker/04-volumes.md)
-    │   │   └── 05-compose.md                             [Docker Compose Orchestration](seed-web-security-docker/docs/docker/05-compose.md)
-    │   ├── linux/
-    │   │   ├── 01-linux-basics-in-containers.md              [Linux Basics Inside Containers](seed-web-security-docker/docs/linux/01-linux-basics-in-containers.md)
-    │   │   ├── 02-filesystem-and-navigation.md               [Filesystem & Navigation](seed-web-security-docker/docs/linux/02-filesystem-and-navigation.md)
-    │   │   ├── 03-users-and-permissions.md                   [Users & Permissions](seed-web-security-docker/docs/linux/03-users-and-permissions.md)
-    │   │   ├── 04-processes-and-services.md                  [Processes & Services](seed-web-security-docker/docs/linux/04-processes-and-services.md)
-    │   │   ├── 05-networking-in-containers.md                [Networking in Containers](seed-web-security-docker/docs/linux/05-networking-in-containers.md)
-    │   │   ├── 06-logs-and-debugging.md                      [Logs & Debugging](seed-web-security-docker/docs/linux/06-logs-and-debugging.md)
-    │   │   └── 07-environment-and-configuration.md           [Environment & Configuration](seed-web-security-docker/docs/linux/07-environment-and-configuration.md)
-    │   └── platforms/
-    │       ├── windows-docker-desktop.md                     [Windows Docker Desktop + WSL2 Guide](seed-web-security-docker/docs/platforms/windows-docker-desktop.md)
-    │       └── ubuntu-native-docker.md                       [Ubuntu Native Docker Guide](seed-web-security-docker/docs/platforms/ubuntu-native-docker.md)
-    ├── labs/
-    │   ├── 01-sql-injection/                                     [Lab 01: SQL Injection Guide](seed-web-security-docker/labs/01-sql-injection/README.md)
-    │   │   └── OFFICIAL-COMPATIBILITY.md                        [Lab 01 Specification & Compatibility](seed-web-security-docker/labs/01-sql-injection/OFFICIAL-COMPATIBILITY.md)
-    │   ├── 02-xss/                                               [Lab 02: Cross-Site Scripting Guide](seed-web-security-docker/labs/02-xss/README.md)
-    │   │   └── OFFICIAL-COMPATIBILITY.md                        [Lab 02 Specification & Compatibility](seed-web-security-docker/labs/02-xss/OFFICIAL-COMPATIBILITY.md)
-    │   ├── 03-csrf/                                              [Lab 03: CSRF Guide](seed-web-security-docker/labs/03-csrf/README.md)
-    │   │   └── OFFICIAL-COMPATIBILITY.md                        [Lab 03 Specification & Compatibility](seed-web-security-docker/labs/03-csrf/OFFICIAL-COMPATIBILITY.md)
-    │   ├── 04-clickjacking/                                      [Lab 04: Clickjacking UI Redress Guide](seed-web-security-docker/labs/04-clickjacking/README.md)
-    │   │   └── OFFICIAL-COMPATIBILITY.md                        [Lab 04 Specification & Compatibility](seed-web-security-docker/labs/04-clickjacking/OFFICIAL-COMPATIBILITY.md)
-    │   └── 05-shellshock/                                        [Lab 05: Shellshock CGI Guide](seed-web-security-docker/labs/05-shellshock/README.md)
-    │       └── OFFICIAL-COMPATIBILITY.md                        [Lab 05 Specification & Compatibility](seed-web-security-docker/labs/05-shellshock/OFFICIAL-COMPATIBILITY.md)
-    └── scripts/
-        ├── doctor.ps1 / .sh                                      [Environment Doctor & Diagnostic Tool](seed-web-security-docker/scripts/doctor.ps1)
-        ├── check-environment.ps1 / .sh                           [Pre-flight Environment Health Check](seed-web-security-docker/scripts/check-environment.ps1)
-        ├── status.ps1 / .sh                                      [Active Container Status Inspector](seed-web-security-docker/scripts/status.ps1)
-        └── cleanup.ps1 / .sh                                     [Global Workspace Teardown Tool](seed-web-security-docker/scripts/cleanup.ps1)
+├── README.md                        Root entry point (this file)
+├── GEMINI.md                        AI agent context & workspace rules
+├── LICENSE, SECURITY.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md
+│
+├── exam/
+│   ├── mid/
+│   │   └── EXAM_PREPARATION_GUIDE.md   Web Security (W01–W05): CSRF, XSS, SQLi, Clickjacking
+│   ├── final/
+│   │   └── FINAL_EXAM_PREPARATION_GUIDE.md   System & Network Security
+│   └── problems/
+│       ├── MAC_ARP_ex.pdf
+│       ├── Firewall_ex.pdf
+│       ├── Buffer_Overflow_ex.pdf
+│       └── Race_Condition_ex.pdf
+│
+├── lectures/
+│   ├── N02_MAC_ARP.pptx
+│   ├── N07_Firewalls.pptx
+│   ├── S04_Buffer_Overflow.pptx
+│   ├── S07_Race_Condition.pptx
+│   └── W01–W05_*.pptx              Web Security lecture slides
+│
+├── lab/
+│   ├── manuals/                     Official SEED PDF lab manuals
+│   ├── Firewall/                    Active lab (Task 3.B: Stateful Firewall)
+│   │   ├── Firewall_Step_By_Step_Guide.md
+│   │   └── log.txt / images/
+│   ├── Web_ARP_Attack/
+│   │   └── ARP_Attack_Step_By_Step_Guide.md
+│   ├── buffer-overflow-setuid-lab/
+│   │   └── README.md               Master guide + source files
+│   ├── race-condition-lab/
+│   │   └── README.md               Master guide + source files
+│   ├── seed-web-security-docker/   Full Docker web lab suite (5 labs)
+│   └── lab_logs/                   Execution run logs
+│
+├── docs/
+│   ├── GEMINI.md, PLAN.md, CHANGELOG.md
+│   └── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md
+│
+└── script-and tools/
+    ├── start_interactive_learning_env.sh
+    ├── stop_interactive_learning_env.sh
+    ├── run_visual_seed_automation.sh
+    ├── verify_exploits_automated.sh
+    ├── open_labs_in_browser.sh
+    ├── trigger_vm_visual.ps1
+    └── vm_controller.py
 ```
 
 ---
@@ -316,23 +315,23 @@ cyber_security/
 
 ```powershell
 # Run environment doctor diagnostic tool
-.\seed-web-security-docker\scripts\doctor.ps1
+.\lab\seed-web-security-docker\scripts\doctor.ps1
 
 # Show active running lab containers
-.\seed-web-security-docker\scripts\status.ps1
+.\lab\seed-web-security-docker\scripts\status.ps1
 
 # Stop all lab containers and clean lab bridge networks
-.\seed-web-security-docker\scripts\cleanup.ps1
+.\lab\seed-web-security-docker\scripts\cleanup.ps1
 
 # Complete teardown including container images and build cache
-.\seed-web-security-docker\scripts\cleanup.ps1 -All
+.\lab\seed-web-security-docker\scripts\cleanup.ps1 -All
 ```
 
 ---
 
 ## 9. Official Educational References
 
-- Official SEED Lecture Sync: [SEED Lecture & Reference Sitemap](seed-web-security-docker/docs/lectures-and-references.md)
+- Official SEED Lecture Sync: [SEED Lecture & Reference Sitemap](lab/seed-web-security-docker/docs/lectures-and-references.md)
 - SEED Security Labs Project: https://seedsecuritylabs.org/
 - SEED Web Security Series: https://seedsecuritylabs.org/labs.html
 - Authoritative Textbook: *Computer & Internet Security: A Hands-on Approach* (2nd Edition) by Prof. Wenliang Du
