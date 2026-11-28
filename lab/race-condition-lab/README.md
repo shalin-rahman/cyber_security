@@ -10,7 +10,7 @@
 
 ## Table of Contents
 
-1. [📋 Quick Copy Command Cheatsheet (Ubuntu 20.04)](#-quick-copy-command-cheatsheet-ubuntu-2004)
+1. [ Quick Copy Command Cheatsheet (Ubuntu 20.04)](#-quick-copy-command-cheatsheet-ubuntu-2004)
 2. [Lab Overview &amp; Core Security Principles](#1-lab-overview--core-security-principles)
 3. [Environment Setup &amp; Disabling Protections](#2-environment-setup--disabling-protections)
 4. [The Vulnerable Program (`vulp.c`)](#3-the-vulnerable-program-vulpc)
@@ -27,7 +27,7 @@
 
 ---
 
-## 📋 Quick Copy Command Cheatsheet (Ubuntu 20.04)
+## Quick Copy Command Cheatsheet (Ubuntu 20.04)
 
 > [!TIP]
 > Click the **Copy** button on the top-right of any command block.
@@ -36,7 +36,7 @@
 
 ---
 
-### ▶ Task 0: File Sync, Permissions & Initial Setup
+### -> Task 0: File Sync, Permissions & Initial Setup
 
 > **What is being done:** The official SEED zip only includes `vulp.c` and `target_process.sh`. We copy the full attack C programs and fixed versions from the shared folder into the VM workspace, compile all Set-UID binaries, back up the critical system password file, and disable kernel symlink protections.
 
@@ -133,7 +133,7 @@ fs.protected_regular = 0
 
 ---
 
-### ▶ Task 1: Choosing Our Target (`/etc/passwd`)
+### -> Task 1: Choosing Our Target (`/etc/passwd`)
 
 > **What is being done:** Verifying that appending a specially formatted entry with UID `0` and the magic hash `U6aMy0wojraho` into `/etc/passwd` grants instantaneous root access without needing a password. After verification, the entry is deleted to leave the system clean for the exploit tasks.
 
@@ -213,7 +213,7 @@ CLEAN
 
 ---
 
-### ▶ Task 2.A: Simulating a Slow Machine (10-Second Window)
+### -> Task 2.A: Simulating a Slow Machine (10-Second Window)
 
 > **What is being done:** The program `vulp_sleep.c` has an artificial `sleep(10)` placed between `access()` and `fopen()`. This creates a 10-second human window. We pass the check on a safe file (`/dev/null`), then switch the symlink to `/etc/passwd` during the pause, causing `vulp_sleep` to write our root account into `/etc/passwd`.
 
@@ -294,7 +294,7 @@ CLEAN
 
 ---
 
-### ▶ Task 2.B: The Real Attack (Non-Atomic Unlink/Symlink)
+### -> Task 2.B: The Real Attack (Non-Atomic Unlink/Symlink)
 
 > **What is being done:** Testing a real race condition attack where `vulp` has NO `sleep()`. The attacker program (`attack_basic.c`) repeatedly deletes and recreates symlinks using `unlink()` and `symlink()` in a loop. Simultaneously, `target_run.sh` feeds the payload to `vulp`. We observe why this basic method deadlocks due to the sticky-bit in `/tmp`.
 
@@ -372,7 +372,7 @@ sudo rm -f /tmp/XYZ && sudo cp /etc/passwd.bak /etc/passwd
 
 ---
 
-### ▶ Task 2.C: Improved Attack Method (Atomic Swap with `renameat2`)
+### -> Task 2.C: Improved Attack Method (Atomic Swap with `renameat2`)
 
 > **What is being done:** Solving the Task 2.B deadlock by replacing non-atomic `unlink()`/`symlink()` with the atomic Linux system call `renameat2()` using the `RENAME_EXCHANGE` flag. The symlink `/tmp/XYZ` is never deleted, preventing `vulp` from ever creating a root-owned regular file. This achieves reliable, fully automated privilege escalation.
 
@@ -482,7 +482,7 @@ CLEAN
 
 ---
 
-### ▶ Task 3.A: Applying the Principle of Least Privilege (`seteuid`)
+### -> Task 3.A: Applying the Principle of Least Privilege (`seteuid`)
 
 > **What is being done:** Implementing code-level defense. In `vulp_fixed.c`, we drop effective root privileges to the Real UID (`seed`) using `seteuid(getuid())` before opening the file with `fopen()`. Even if the symlink points to `/etc/passwd`, `fopen()` runs as `seed` and the operating system rejects write access.
 
@@ -556,7 +556,7 @@ rm -f /tmp/XYZ /tmp/ABC
 
 ---
 
-### ▶ Task 3.B: Using Ubuntu 20.04 Built-in Protection Scheme
+### -> Task 3.B: Using Ubuntu 20.04 Built-in Protection Scheme
 
 > **What is being done:** Evaluating OS kernel-level protection. We re-enable `fs.protected_symlinks=1` and `fs.protected_regular=1`. We then run the original vulnerable `vulp` against the atomic attack. The Linux kernel detects that the symlink in sticky `/tmp` is owned by `seed` while the process is running with EUID `0` (`root`), and refuses to follow it.
 

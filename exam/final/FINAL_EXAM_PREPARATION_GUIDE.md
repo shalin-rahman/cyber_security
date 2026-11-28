@@ -64,7 +64,7 @@ The final exam focuses on system and network security vulnerabilities, exploit m
 ## 3. Related Exam Exercise Problem Sets
 
 The following official SEED exam exercise sheets are located in [`exam/problems/`](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/):
-- 📄 [MAC_ARP_ex.pdf](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/MAC_ARP_ex.pdf)
-- 📄 [Firewall_ex.pdf](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/Firewall_ex.pdf)
-- 📄 [Buffer_Overflow_ex.pdf](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/Buffer_Overflow_ex.pdf)
-- 📄 [Race_Condition_ex.pdf](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/Race_Condition_ex.pdf)
+-  [MAC_ARP_ex.pdf](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/MAC_ARP_ex.pdf)
+-  [Firewall_ex.pdf](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/Firewall_ex.pdf)
+-  [Buffer_Overflow_ex.pdf](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/Buffer_Overflow_ex.pdf)
+-  [Race_Condition_ex.pdf](file:///C:/Users/HabiburRahmanShalin/workstation/shaleen/iit/cyber_security/exam/problems/Race_Condition_ex.pdf)

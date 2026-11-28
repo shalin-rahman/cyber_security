@@ -16,7 +16,7 @@ For authorized educational use only.
 
 ---
 
-## 📖 The Shellshock Story: The Apache CGI Environment Flaw
+## The Shellshock Story: The Apache CGI Environment Flaw
 
 ### Act 1 — The Web Server & CGI Scripts
 * The target server at **`http://localhost:10086/cgi-bin/vul.cgi`** runs Apache 2.4 configured with mod_cgi.
@@ -40,9 +40,9 @@ For authorized educational use only.
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Attacker as 🕵️ Attacker
-    participant Apache as 🌐 Apache Web Server (10.9.0.80)
-    participant CGI as ⚙️ vul.cgi (Bash 4.3)
+    actor Attacker as  Attacker
+    participant Apache as  Apache Web Server (10.9.0.80)
+    participant CGI as  vul.cgi (Bash 4.3)
 
     Attacker->>Apache: 1. GET /cgi-bin/vul.cgi<br>User-Agent: () { :; }; /bin/cat /etc/passwd
     Note over Apache: Sets env: HTTP_USER_AGENT="() { :; }; /bin/cat /etc/passwd"
@@ -54,7 +54,7 @@ sequenceDiagram
 
 ---
 
-## 🧪 Official Lab Tasks Walkthrough
+## [LAB] Official Lab Tasks Walkthrough
 
 ### Task 1 — Testing Shellshock Locally
 Run the vulnerability test inside the container:

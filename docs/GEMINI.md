@@ -30,22 +30,31 @@
   - *Labs Covered*: `lab/Web_ARP_Attack/`, `lab/Firewall/`, `lab/buffer-overflow-setuid-lab/`, `lab/race-condition-lab/`.
 - **Problem Sets**: `exam/problems/` — `MAC_ARP_ex.pdf`, `Firewall_ex.pdf`, `Buffer_Overflow_ex.pdf`, `Race_Condition_ex.pdf`.
 
-## Active Lab Context (Firewall Exploration Lab)
+## Active Lab Context (ARP Cache Poisoning Lab)
 - **Target OS**: SEED Ubuntu 20.04 VM (`seed` / `dees`)
-- **VM Active Working Directory**: `/home/seed/Downloads/Labsetup_Firewall/`
+- **VM Active Working Directory**: `~/.../Labsetup_APP_Cache` (or `~/Downloads/Labsetup_ARP_Cache/`)
 - **Shared Folder Path**: `C:\Users\HabiburRahmanShalin\workstation\shaleen\iit\cyber_security` <-> `/home/seed/cyber_security`
-- **Lab Directory**: `lab/Firewall/`
-- **Primary Practical Guide**: `lab/Firewall/Firewall_Step_By_Step_Guide.md`
-- **Manual Reference**: `lab/manuals/Web_Firewall.pdf`
-- **Active Bookmark**: **Task 3.B (Setting Up a Stateful Firewall)**
-  - *Previous Verified Step*: Task 3.A (Connection Tracking with `conntrack -L` for UDP and TCP).
-  - *Next Action*: Deploying stateful `iptables` rules on Router container `6f1e`.
-- **Network Topology**:
-  - External DMZ `10.9.0.0/24` (VM/Attacker `10.9.0.1`, HostA `10.9.0.5`)
-  - Edge Gateway Router (`10.9.0.11` on eth0, `192.168.60.11` on eth1)
-  - Internal Protected LAN `192.168.60.0/24` (Host1 `192.168.60.5`, Host2 `192.168.60.6`, Host3 `192.168.60.7`)
+- **Lab Directory**: `lab/Web_ARP_Attack/`
+- **Primary Practical Guide**: `lab/Web_ARP_Attack/ARP_Attack_Step_By_Step_Guide.md`
+- **Manual Reference**: `lab/manuals/Web_ARP_Attack.pdf`
+- **Live Terminal Log**: `lab/Web_ARP_Attack/log.txt`
+- **Active Bookmark**: **Task 3 (Live MITM on Netcat - Byte-for-Byte Stream Tampering)**
+  - *Previous Verified Step*: Task 2 Step 4 (Live Telnet keystroke modification verified [PASSED]; Host A typed characters replaced on-the-fly with `'Z'`, Host M logged packet substitution, Server B echoed `'ZZ'`).
+  - *Next Action*: Deploy `volumes/mitm_nc.py`, establish Netcat TCP connection between Host A and Host B on port 9090, and verify real-name byte substitution (`'Shalin'` -> `'AAAAAA'`).
+- **Verified Running Containers**:
+  - `A-10.9.0.5` (`e9bfb83cc26b`): Host A (Alice) - `10.9.0.5`, MAC `02:42:0a:09:00:05`
+  - `B-10.9.0.6` (`373738c9e784`): Host B (Bob) - `10.9.0.6`, MAC `02:42:0a:09:00:06`
+  - `M-10.9.0.105` (`5844b50b9f15`): Host M (Mallory / Attacker) - `10.9.0.105`, MAC `02:42:0a:09:00:69`
+- **Network Configuration**:
+  - Subnet: `10.9.0.0/24`
+  - Gateway Bridge Interface: `br-d82a14c4711c` (`10.9.0.1/24`)
 
-## Completed / Historical Labs Context
+## In-Progress / Paused Labs Context
+- **Firewall Exploration Lab**:
+  - Directory: `lab/Firewall/`
+  - Guide: `lab/Firewall/Firewall_Step_By_Step_Guide.md`
+  - Manual Reference: `lab/manuals/Web_Firewall.pdf`
+  - Paused Bookmark: Task 3.B (Setting Up a Stateful Firewall)
 - **Race Condition Vulnerability Lab**:
   - Directory: `lab/race-condition-lab/`
   - Guide: `lab/race-condition-lab/README.md`
@@ -54,7 +63,3 @@
   - Directory: `lab/buffer-overflow-setuid-lab/`
   - Guide: `lab/buffer-overflow-setuid-lab/README.md`
   - Manual Reference: `lab/manuals/SW_Buffer_Overflow_Setuid.pdf`
-- **ARP Cache Poisoning & MITM Attack Lab**:
-  - Directory: `lab/Web_ARP_Attack/`
-  - Guide: `lab/Web_ARP_Attack/ARP_Attack_Step_By_Step_Guide.md`
-  - Manual Reference: `lab/manuals/Web_ARP_Attack.pdf`

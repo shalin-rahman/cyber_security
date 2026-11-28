@@ -16,7 +16,7 @@ For authorized educational use only.
 
 ---
 
-## 📖 The CSRF Story: Alice & Samy
+## The CSRF Story: Alice & Samy
 
 ### Act 1 — The Legitimate Session (Alice's Trust)
 * **Alice** (`guid: 56`) visits the trusted social network **`http://www.seed-server.com`** and logs in (`alice` / `seedalice`).
@@ -55,10 +55,10 @@ While Alice is still logged in to Elgg, she opens a new tab and visits Samy's ma
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Alice as 👩 Alice (Victim)
-    participant Target as 🎯 www.seed-server.com (Elgg)
-    participant Attacker as 💀 www.attacker32.com:81 (Attacker)
-    participant DB as 🗄️ MySQL (elgg_seed)
+    actor Alice as  Alice (Victim)
+    participant Target as [TARGET] www.seed-server.com (Elgg)
+    participant Attacker as [EXPLOIT] www.attacker32.com:81 (Attacker)
+    participant DB as  MySQL (elgg_seed)
 
     Alice->>Target: 1. Login (alice / seedalice)
     Target-->>Alice: Set-Cookie: session_id=abc123
@@ -76,7 +76,7 @@ sequenceDiagram
 
 ---
 
-## 🗄️ Database Forensic Evidence: Before & After
+## Database Forensic Evidence: Before & After
 
 Inspect the live MySQL container to observe the state change during the attack:
 
@@ -100,7 +100,7 @@ docker exec mysql-10.9.0.6-csrf mysql -u seed -pdees elgg_seed -e "SELECT entity
 
 ---
 
-## 🛡️ The Resolution: How it is Fixed Step by Step
+## The Resolution: How it is Fixed Step by Step
 
 ### Defense 1: Anti-CSRF Synchronizer Tokens (`__elgg_token` & `__elgg_ts`)
 * **Mechanism:** When rendering a legitimate page, the server generates a cryptographically random, unguessable token tied to the user's session:
@@ -146,7 +146,7 @@ HOST MACHINE
 ```mermaid
 graph TB
     subgraph HOST["Host Machine (Windows) — Two different hostnames"]
-        AliceBrowser["👩 Alice Browser\nTab 1: www.seed-server.com:10082\nTab 2: www.attacker32.com:10083"]
+        AliceBrowser[" Alice Browser\nTab 1: www.seed-server.com:10082\nTab 2: www.attacker32.com:10083"]
         Hosts["hosts file\n127.0.0.1  www.seed-server.com\n127.0.0.1  www.attacker32.com"]
     end
 

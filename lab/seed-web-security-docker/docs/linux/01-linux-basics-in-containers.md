@@ -120,10 +120,10 @@ pgrep mysql
 ```bash
 # Interpret permission string from 'ls -la' output:
 # Example: -rw-r--r-- 1 root www-data 4096 Jan 01 index.php
-#           ^           ^    ^
-#           |           |    group owner
-#           |           owner
-#           permission bits (r=read, w=write, x=execute)
+# ^           ^    ^
+# |           |    group owner
+# |           owner
+# permission bits (r=read, w=write, x=execute)
 
 # Change file permissions
 chmod 644 /var/www/html/index.php   # Owner: rw, Group: r, Others: r

@@ -16,11 +16,11 @@ For authorized educational use only.
 
 ---
 
-## 📖 The Clickjacking Story: The Transparent Decoy
+## The Clickjacking Story: The Transparent Decoy
 
 ### Act 1 — The Decoy Prize Page
 * The attacker creates a flashy gaming/promotional website hosted at **`http://localhost:10085`** (`www.cjlab-attacker.com:10085`) displaying:
-  `"🎉 CONGRATULATIONS! CLICK HERE TO CLAIM YOUR FREE PRIZE! 🎁"`
+  `" CONGRATULATIONS! CLICK HERE TO CLAIM YOUR FREE PRIZE! "`
 * The user believes they are clicking a harmless prize button.
 
 ### Act 2 — The Hidden Target (UI Redress)
@@ -34,9 +34,9 @@ For authorized educational use only.
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Victim as 👤 Victim (Logged in)
-    participant Attacker as 💀 www.cjlab-attacker.com:10085 (Decoy)
-    participant Target as 🎯 www.cjlab.com:10084 (Target Portal)
+    actor Victim as  Victim (Logged in)
+    participant Attacker as [EXPLOIT] www.cjlab-attacker.com:10085 (Decoy)
+    participant Target as [TARGET] www.cjlab.com:10084 (Target Portal)
 
     Victim->>Attacker: 1. Opens prize page
     Attacker-->>Victim: 2. Loads decoy button + transparent iframe of Target site
@@ -47,7 +47,7 @@ sequenceDiagram
 
 ---
 
-## 🧪 Official Lab Tasks Walkthrough
+## [LAB] Official Lab Tasks Walkthrough
 
 ### Task 1 — Basic Clickjacking Attack (Overlay Alignment)
 * Align the transparent target iframe over the decoy button using CSS absolute positioning (`top`, `left`, `opacity`, `z-index`).

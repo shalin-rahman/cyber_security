@@ -16,7 +16,7 @@ For authorized educational use only.
 
 ---
 
-## 📖 The Cross-Site Scripting Story: The Elgg Social Worm
+## The Cross-Site Scripting Story: The Elgg Social Worm
 
 ### Act 1 — The Social Network Profile
 * The social network **`http://www.seed-server.com`** (`http://localhost:10081`) allows users like **Alice**, **Boby**, **Charlie**, and **Samy** to share posts, maintain friends lists, and fill in "About Me" profile descriptions.
@@ -33,10 +33,10 @@ For authorized educational use only.
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Samy as 🧑‍💻 Samy (Attacker)
-    actor Alice as 👩 Alice (Victim)
-    participant Elgg as 🎯 www.seed-server.com (Elgg)
-    participant DB as 🗄️ MySQL (elgg_seed)
+    actor Samy as ‍ Samy (Attacker)
+    actor Alice as  Alice (Victim)
+    participant Elgg as [TARGET] www.seed-server.com (Elgg)
+    participant DB as  MySQL (elgg_seed)
 
     Samy->>Elgg: 1. Edit Profile Bio = <script>alert('XSS')</script>
     Elgg->>DB: 2. Stores raw script in elgg_metadata
@@ -48,7 +48,7 @@ sequenceDiagram
 
 ---
 
-## 🗄️ Database Forensics: Live Inspection
+## Database Forensics: Live Inspection
 
 Inspect the MySQL container (`mysql-10.9.0.6-xss`) to observe stored XSS payloads and relationships:
 
@@ -62,7 +62,7 @@ docker exec mysql-10.9.0.6-xss mysql -u seed -pdees elgg_seed -e "SELECT guid_on
 
 ---
 
-## 🧪 Official Lab Tasks Walkthrough
+## [LAB] Official Lab Tasks Walkthrough
 
 ### Task 1 — Alert Window Proof-of-Concept
 * **Target:** Samy's "Brief Description" or "About Me" field.
@@ -120,8 +120,8 @@ HOST MACHINE
 ```mermaid
 graph LR
     subgraph HOST["Host Machine (Windows)"]
-        Samy["🧑‍💻 Samy Browser\nlocalhost:10081"]
-        Alice["👩 Alice Browser\nlocalhost:10081"]
+        Samy["‍ Samy Browser\nlocalhost:10081"]
+        Alice[" Alice Browser\nlocalhost:10081"]
     end
 
     subgraph DOCKER["Docker Bridge: net-10.9.0.0-xss"]

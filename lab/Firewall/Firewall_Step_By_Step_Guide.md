@@ -9,7 +9,7 @@
 
 ---
 
-## 📌 Lab Execution Progress & Navigation
+## Lab Execution Progress & Navigation
 
 | Task | Topic | Status |
 | :--- | :--- | :--- |
@@ -22,15 +22,15 @@
 | **Task 2.B** | Protecting Internal Network (Stateless) |  **Completed** (Inbound blocked, Outbound allowed) |
 | **Task 2.C** | Protecting Internal Servers (Stateless Telnet) |  **Completed** (Node 1 accessible, Node 2 blocked, Egress blocked) |
 | **Task 3.A** | Connection Tracking Experiments (`conntrack -L`) |  **Completed** (UDP `[UNREPLIED]` & TCP `ESTABLISHED` verified) |
-| **Task 3.B** | **Setting Up a Stateful Firewall** | **📍 CURRENT BOOKMARK (NEXT STEP)** |
-| **Task 4** | Limiting Network Traffic (`-m limit`) | ⏳ Pending |
-| **Task 5.A** | Load Balancing: Round-Robin (`nth`) | ⏳ Pending |
-| **Task 5.B** | Load Balancing: Random Mode (`random`) | ⏳ Pending |
+| **Task 3.B** | **Setting Up a Stateful Firewall** | **[BOOKMARK] CURRENT BOOKMARK (NEXT STEP)** |
+| **Task 4** | Limiting Network Traffic (`-m limit`) | [PENDING] Pending |
+| **Task 5.A** | Load Balancing: Round-Robin (`nth`) | [PENDING] Pending |
+| **Task 5.B** | Load Balancing: Random Mode (`random`) | [PENDING] Pending |
 
 ---
 
 
-## 🛡️ The Operational Story: Defending SecuVault Financial Systems
+## The Operational Story: Defending SecuVault Financial Systems
 
 ### The Scenario & Threat Model
 
@@ -75,7 +75,7 @@ Our infrastructure is split cleanly into two distinct worlds, connected by a sin
 
 ---
 
-## 📋 Quick Copy Command Cheatsheet
+## Quick Copy Command Cheatsheet
 
 > [!TIP]
 > Click the **Copy** button on the top-right of any command block.
@@ -91,7 +91,7 @@ Our infrastructure is split cleanly into two distinct worlds, connected by a sin
 > **Context:**
 > Before we write any defensive rules, we need our virtual company computers turned on and wired up. We navigate into our lab folder and tell Docker Compose to build and start our network nodes in the background. Think of this as powering up the server racks in SecuVault's data center: one router, one external branch host, and three internal banking servers.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Docker Compose:** A tool for defining and running multi-container Docker applications using a single YAML configuration file (`docker-compose.yml`).
 - **Container:** A lightweight, isolated virtualized user-space environment sharing the host Linux kernel. In this lab, each container acts as an independent computer on our network.
@@ -103,7 +103,7 @@ docker-compose build
 docker-compose up -d
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `cd ~/Downloads/Labsetup_Firewall`: Changes current working directory to the lab setup root.
 - `docker-compose build`: Reads `docker-compose.yml` and builds the custom Docker images (like compiling the router container).
@@ -121,7 +121,7 @@ Creating seed-firewall-hostC ... done
 Creating seed-firewall-router ... done
 ```
 
-> 📌 **Summary:** All four containers built cleanly and are now running quietly in the background.
+>  **Summary:** All four containers built cleanly and are now running quietly in the background.
 
 ---
 
@@ -130,7 +130,7 @@ Creating seed-firewall-router ... done
 > **Context:**
 > We need to verify that all machines are alive and get their short container IDs so we can jump inside their command terminals whenever needed. We run our handy `dockps` alias.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Container ID:** A unique hexadecimal string assigned by Docker to each running container instance. We only need the first 2 to 4 characters (e.g. `c419`) to reference a container.
 - **Docker Alias (`dockps`):** A pre-configured Bash shortcut in the SEED VM that formats `docker ps` into a clean table of ID and container name.
@@ -139,7 +139,7 @@ Creating seed-firewall-router ... done
 dockps
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `dockps`: Under the hood, this executes `docker ps --format "{{.ID}} {{.Names}}"`, printing just the short container hash and human-readable hostname.
 
@@ -152,7 +152,7 @@ b1004832e275  hostA-10.9.0.5
 c419a712f88d  seed-router
 ```
 
-> 📌 **Summary:** We have `hostA` at `10.9.0.5` representing the outside branch, our three internal hosts (`host1`, `host2`, `host3`), and our `seed-router` at short ID `6f1e` (from your `dockps`). Whenever you want to step into the router's shoes, just type `docksh 6f1e` (or run `dockps` to verify current IDs).
+>  **Summary:** We have `hostA` at `10.9.0.5` representing the outside branch, our three internal hosts (`host1`, `host2`, `host3`), and our `seed-router` at short ID `6f1e` (from your `dockps`). Whenever you want to step into the router's shoes, just type `docksh 6f1e` (or run `dockps` to verify current IDs).
 
 ---
 
@@ -166,10 +166,10 @@ c419a712f88d  seed-router
 
 > **Context:**
 > Before writing complex packet-dropping code, we need to prove our development environment can compile code meant for the deepest layer of Linux: Kernel Space.
-> ⚠️ **Practical Lab Note:** The official SEED lab zip provides `seedFilter.c` inside `Files/packet_filter/` with a `Makefile` set for `seedFilter.o`. The introductory `hello.c` module (Task 1.A) is meant to be created as shown in Section 3.1 of the lab manual.
+>  **Practical Lab Note:** The official SEED lab zip provides `seedFilter.c` inside `Files/packet_filter/` with a `Makefile` set for `seedFilter.o`. The introductory `hello.c` module (Task 1.A) is meant to be created as shown in Section 3.1 of the lab manual.
 > We create `hello.c` and append `obj-m += hello.o` to the `Makefile` so running `make` builds both `seedFilter.ko` and `hello.ko`.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Kernel Space vs. User Space:** The CPU operates in privilege rings. User programs (browsers, text editors) run in Ring 3 (restricted). Kernel code runs in Ring 0 (unrestricted hardware access). Packet filtering must run in Kernel Space for high-speed line-rate processing.
 - **LKM (Loadable Kernel Module):** A binary file (`.ko` extension) that can be dynamically linked into the running kernel at runtime without recompiling the entire OS kernel or rebooting.
@@ -204,7 +204,7 @@ grep -q "hello.o" Makefile || echo "obj-m += hello.o" >> Makefile
 make
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `cat << 'EOF' > hello.c`: Uses a "Here Document" to write multi-line C code cleanly into a new file without shell variable expansion.
 - `grep -q "hello.o" Makefile || echo ...`: Checks if `hello.o` is already mentioned in `Makefile`; if not, appends `obj-m += hello.o`. The `obj-m` variable tells the Linux kbuild system to compile `hello.o` as a loadable module.
@@ -225,7 +225,7 @@ make[1]: Entering directory '/usr/src/linux-headers-5.4.0-54-generic'
 make[1]: Leaving directory '/usr/src/linux-headers-5.4.0-54-generic'
 ```
 
-> 📌 **Summary:** Both `hello.ko` and `seedFilter.ko` were successfully compiled into binary kernel modules.
+>  **Summary:** Both `hello.ko` and `seedFilter.ko` were successfully compiled into binary kernel modules.
 
 ---
 
@@ -234,7 +234,7 @@ make[1]: Leaving directory '/usr/src/linux-headers-5.4.0-54-generic'
 > **Context:**
 > The Linux kernel is extremely protective. If you try to load a module that was compiled for a different kernel version, the kernel will reject it instantly. We run `modinfo` to inspect our `.ko` file's metadata and confirm it matches our running kernel version.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`modinfo`:** A Linux administration tool that extracts and displays information (author, license, parameters, and kernel version) from uncompressed `.ko` files.
 - **Vermagic (Version Magic):** A string embedded in the module recording the exact kernel version, compiler, and processor architecture used during compilation. The kernel verifies this before loading.
@@ -243,7 +243,7 @@ make[1]: Leaving directory '/usr/src/linux-headers-5.4.0-54-generic'
 modinfo hello.ko
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `modinfo hello.ko`: Parses the `.modinfo` ELF section inside `hello.ko` and prints its metadata fields.
 
@@ -261,7 +261,7 @@ name:           hello
 vermagic:       5.4.0-54-generic SMP mod_unload modversions
 ```
 
-> 📌 **Summary:** The `vermagic` string confirms full compatibility with our 5.4.0 Ubuntu kernel.
+>  **Summary:** The `vermagic` string confirms full compatibility with our 5.4.0 Ubuntu kernel.
 
 ---
 
@@ -270,7 +270,7 @@ vermagic:       5.4.0-54-generic SMP mod_unload modversions
 > **Context:**
 > Now we take the leap into Ring 0. We use `sudo insmod` to load `hello.ko` into the active Linux kernel, then use `lsmod` to confirm that the operating system recognizes our new module.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`insmod` (Insert Module):** A low-level system utility that loads a specified `.ko` file into the Linux kernel and calls its `module_init` routine.
 - **`lsmod` (List Modules):** Reads and formats the contents of `/proc/modules`, showing all currently loaded kernel modules and their memory footprints.
@@ -280,7 +280,7 @@ sudo insmod hello.ko
 lsmod | grep hello
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `sudo insmod hello.ko`: Elevated privileges (`sudo`) are required because only root can execute code inside kernel memory.
 - `lsmod | grep hello`: Pipes (`|`) the full list of kernel modules into `grep` to filter for our module named `hello`.
@@ -291,7 +291,7 @@ lsmod | grep hello
 hello                  16384  0
 ```
 
-> 📌 **Summary:** Our custom code is now living inside privileged kernel memory!
+>  **Summary:** Our custom code is now living inside privileged kernel memory!
 
 ---
 
@@ -300,7 +300,7 @@ hello                  16384  0
 > **Context:**
 > Because our kernel code cannot print directly to our terminal screen, its `printk()` message was saved in the kernel's internal log buffer. We use `dmesg` to check the latest messages and confirm our module greeted the system.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`dmesg` (Display Message):** A utility used to examine and control the kernel ring buffer.
 - **Kernel Ring Buffer:** A fixed-size circular memory buffer in kernel space where the kernel stores log and diagnostic messages.
@@ -309,7 +309,7 @@ hello                  16384  0
 dmesg | tail -n 5
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `dmesg`: Dumps the kernel message buffer.
 - `| tail -n 5`: Filters the output to display only the last 5 lines.
@@ -320,7 +320,7 @@ dmesg | tail -n 5
 [ 1425.321890] Hello World!
 ```
 
-> 📌 **Summary:** Our initialization function executed cleanly and logged its arrival.
+>  **Summary:** Our initialization function executed cleanly and logged its arrival.
 
 ---
 
@@ -329,7 +329,7 @@ dmesg | tail -n 5
 > **Context:**
 > Good engineers always clean up after themselves. We remove our module from kernel memory using `rmmod` and check `dmesg` to verify our cleanup function said goodbye.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`rmmod` (Remove Module):** Unloads an active module from the kernel, invoking its `module_exit` cleanup routine and deallocating its kernel memory.
 
@@ -338,13 +338,13 @@ sudo rmmod hello
 dmesg | tail -n 5
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 - **Core Observation:** Running `sudo insmod hello.ko` writes `"Hello World!"` to `/var/log/syslog` (viewed via `dmesg`). Running `sudo rmmod hello` writes `"Bye-bye World!."`.
 - **Underlying Mechanism:** A Loadable Kernel Module (LKM) executes inside Kernel Space (Ring 0). It dynamically extends kernel capabilities at runtime without requiring a kernel recompilation or system reboot.
 - **Evidence to Include in Report:** Screenshots of `modinfo hello.ko`, `lsmod | grep hello`, and the before/after `dmesg` outputs showing `"Hello World!"` and `"Bye-bye World!."`.
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `sudo rmmod hello`: Tells the kernel to detach the module named `hello`.
 
@@ -355,7 +355,7 @@ dmesg | tail -n 5
 [ 1460.812450] Bye-bye World!.
 ```
 
-> 📌 **Summary:** The module was cleanly unloaded and released all allocated resources.
+>  **Summary:** The module was cleanly unloaded and released all allocated resources.
 
 ---
 
@@ -370,7 +370,7 @@ dmesg | tail -n 5
 > **Context:**
 > Threat intelligence alerted us that an infected machine inside our network is attempting to leak confidential transaction logs via covert UDP packets targeting Google's public DNS server (`8.8.8.8:53`). We compile and insert `seedFilter.c`. Inside this module, our function `blockUDP` is hooked directly onto `NF_INET_POST_ROUTING`. Every packet about to leave the computer will pass through our inspection function.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Netfilter:** The kernel framework providing hooks for packet filtering, NAT, and connection tracking.
 - **`NF_INET_POST_ROUTING` Hook:** The final hook in the Netfilter pipeline before a packet leaves the physical network interface onto the wire.
@@ -384,7 +384,7 @@ sudo insmod seedFilter.ko
 lsmod | grep seedFilter
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `make`: Compiles `seedFilter.c` using the provided Makefile.
 - `sudo insmod seedFilter.ko`: Injects the Netfilter hook into the live kernel.
@@ -395,7 +395,7 @@ lsmod | grep seedFilter
 seedFilter             16384  0
 ```
 
-> 📌 **Summary:** The packet interceptor is armed and actively watching all outgoing network traffic.
+>  **Summary:** The packet interceptor is armed and actively watching all outgoing network traffic.
 
 ---
 
@@ -404,7 +404,7 @@ seedFilter             16384  0
 > **Context:**
 > Let's test our defense. We deliberately send a DNS query to `8.8.8.8` using `dig`. If our firewall hook works, our code will spot the destination `8.8.8.8` on UDP port `53`, return `NF_DROP`, and shred the packet before it touches the wire.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`dig` (Domain Information Grokier):** A flexible command-line network administration tool for interrogating DNS name servers.
 - **DNS (Domain Name System):** Runs over UDP port 53 to translate domain names into IP addresses.
@@ -413,7 +413,7 @@ seedFilter             16384  0
 dig @8.8.8.8 www.example.com
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `@8.8.8.8`: Instructs `dig` to bypass the default system resolver and send the query directly to server `8.8.8.8`.
 - `www.example.com`: The domain record being requested.
@@ -427,7 +427,7 @@ dig @8.8.8.8 www.example.com
 ;; connection timed out; no servers could be reached
 ```
 
-> 📌 **Summary:** The query never left the box! It timed out because our kernel hook silently dropped it.
+>  **Summary:** The query never left the box! It timed out because our kernel hook silently dropped it.
 
 ---
 
@@ -440,7 +440,7 @@ dig @8.8.8.8 www.example.com
 dig @1.1.1.1 www.example.com +short
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `@1.1.1.1`: Sends the DNS query to Cloudflare's public resolver.
 - `+short`: Option telling `dig` to suppress header noise and print only the resolved IP address.
@@ -452,7 +452,7 @@ dig @1.1.1.1 www.example.com +short
 172.66.147.243
 ```
 
-> 📌 **Summary:** Legitimate DNS queries resolve in milliseconds. Our hook is selective and precise.
+>  **Summary:** Legitimate DNS queries resolve in milliseconds. Our hook is selective and precise.
 
 ---
 
@@ -473,7 +473,7 @@ dmesg | tail -n 10
 [ 1630.505410] **** Dropping 8.8.8.8 (UDP), port 53
 ```
 
-> 📌 **Summary:** The drop events are logged with timestamp and destination port, providing audit evidence.
+>  **Summary:** The drop events are logged with timestamp and destination port, providing audit evidence.
 
 ---
 
@@ -486,7 +486,7 @@ dmesg | tail -n 10
 sudo rmmod seedFilter
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 - **Core Observation:** When `seedFilter.ko` is loaded, `dig @8.8.8.8 www.example.com` hangs and results in `connection timed out; no servers could be reached`. However, `dig @1.1.1.1 www.example.com +short` instantly resolves to the IP address.
 - **Underlying Mechanism:** The hook function `blockUDP` is attached to `NF_INET_POST_ROUTING`. When an outgoing packet matches `protocol == IPPROTO_UDP`, destination IP `8.8.8.8`, and destination port `53`, it returns `NF_DROP`, which destroys the packet. Packets directed to `1.1.1.1` return `NF_ACCEPT`, proceeding to the wire normally.
@@ -501,7 +501,7 @@ sudo rmmod seedFilter
 > **Context:**
 > We have modified our module so that our diagnostic logger `printInfo` is registered at all 5 Netfilter hooks simultaneously. Now we send a single ping packet to `8.8.8.8` to watch the packet journey through the operating system in real time.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Netfilter 5 Hooks Pipeline:**
   1. `PRE_ROUTING`: Right after wire entry, before routing decision.
@@ -515,7 +515,7 @@ ping -c 1 8.8.8.8
 dmesg | tail -n 6
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `ping -c 1 8.8.8.8`: Transmits exactly 1 (`-c 1`) ICMP Echo Request to IP `8.8.8.8`.
 
@@ -539,7 +539,7 @@ rtt min/avg/max/mdev = 71.303/71.303/71.303/0.000 ms
 [ 4769.883041] Removing all 5 Netfilter hooks.
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 The PDF asks: *"Using your experiment results to help explain at what condition will each of the hook function be invoked."*
 
@@ -553,7 +553,7 @@ The PDF asks: *"Using your experiment results to help explain at what condition 
 
 - **Evidence to Include in Report:** Screenshot of `dmesg` output displaying the traversal order: `LOCAL_OUT` → `POST_ROUTING` for outgoing, and `PRE_ROUTING` → `LOCAL_IN` for incoming.
 
-> 📌 **Summary:**Look closely at the sequence:
+>  **Summary:**Look closely at the sequence:
 >
 > 1. Our outgoing ping originates on this machine, hitting `LOCAL_OUT`, then passing through `POST_ROUTING` onto the wire.
 > 2. The reply comes back from the Internet, enters through `PRE_ROUTING`, and because it is addressed to us, enters `LOCAL_IN`.
@@ -594,7 +594,7 @@ Ubuntu 20.04.1 LTS
 VM login:
 ```
 
-> ⚠️ **Why did this connect?** Because `seedFilter` was unloaded, the VM responded normally. To exit the connected telnet session: press `Ctrl + ]`, then type `quit`.
+>  **Why did this connect?** Because `seedFilter` was unloaded, the VM responded normally. To exit the connected telnet session: press `Ctrl + ]`, then type `quit`.
 
 ---
 
@@ -698,7 +698,7 @@ sudo insmod seedFilter.ko
 > **Context:**
 > With `seedFilter.ko` loaded on the VM, we open a shell into container `hostA` (`10.9.0.5`) to simulate external reconnaissance. We target the VM at `10.9.0.1`.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **ICMP Echo Request (Type 8):** Ping query packet sent to detect live hosts.
 - **Stealth Drop:** Silently discarding packets without returning an ICMP Port/Host Unreachable message or TCP RST packet, causing attackers to time out.
@@ -713,7 +713,7 @@ telnet 10.9.0.1
 exit
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `docksh ac19`: Attaches an interactive bash shell to the `hostA` container (`10.9.0.5`).
 - `ping -c 2 -W 2 10.9.0.1`: Sends 2 ping probes, each timing out after 2 seconds (`-W 2`).
@@ -760,7 +760,7 @@ root@ac19ad7e4e6b:/# dmesg | tail -n 6
 [11423.645472] *** Dropping Incoming Telnet (Port 23) from 10.9.0.5
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 The PDF asks: *"Implement two more hooks: (1) preventing other computers to ping the VM, and (2) preventing other computers to telnet into the VM. Please implement two different hook functions, but register them to the same netfilter hook. You should decide what hook to use."*
 
@@ -773,7 +773,7 @@ The PDF asks: *"Implement two more hooks: (1) preventing other computers to ping
 - **Filter 2 (Telnet Blocker):** Checks if `iph->protocol == IPPROTO_TCP`. If true, inspects `tcphdr` and checks if `ntohs(tcph->dest) == 23` (Telnet port). Returns `NF_DROP`.
 - **Evidence to Include in Report:** Code snippet showing both hook functions and their registration in `setUpFilter()`, baseline logs showing initial connection, and post-filtering screenshots showing 100% packet loss and connection timeouts.
 
-> 📌 **Summary:** The TCP handshake never finished. Because the SYN packet was silently dropped, the client sat waiting until it timed out.
+>  **Summary:** The TCP handshake never finished. Because the SYN packet was silently dropped, the client sat waiting until it timed out.
 
 ---
 
@@ -792,7 +792,7 @@ The PDF asks: *"Implement two more hooks: (1) preventing other computers to ping
 docksh 6f1e
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `docksh 6f1e`: Custom alias executing `docker exec -it 6f1e /bin/bash`, opening an interactive terminal session inside the router container (`seed-router`). Run `dockps` if you ever restart containers to get the new short ID.
 
@@ -803,7 +803,7 @@ docksh 6f1e
 > **Context:**
 > Management wants the router to answer health-check pings so network monitoring tools know the gateway is alive, but all other incoming connection attempts must be blocked. We flush any old rules, permit ping requests and replies, and set the default policy on both `INPUT` and `OUTPUT` to `DROP`.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`iptables`:** The user-space CLI to manage packet filtering rules in the Linux kernel.
 - **Default Policy:** The fallback verdict (`ACCEPT` or `DROP`) applied to packets that do not match any explicit rule in a chain.
@@ -818,7 +818,7 @@ iptables -P OUTPUT DROP
 iptables -P INPUT DROP
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `iptables -F`: Flushes (deletes) all active rules in the selected table (defaults to `filter`).
 - `-A INPUT`: Appends a rule to the `INPUT` chain.
@@ -838,7 +838,7 @@ iptables -P INPUT DROP
 iptables -L -n -v
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `-L`: List all rules in the selected table.
 - `-n`: Numeric output; prevents slow reverse-DNS lookups for IP addresses and ports.
@@ -860,7 +860,7 @@ Chain OUTPUT (policy DROP 0 packets, 0 bytes)
     0     0 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 0
 ```
 
-> 📌 **Summary:** Notice `policy DROP` on both chains. Only packets matching the explicit ICMP rules can survive.
+>  **Summary:** Notice `policy DROP` on both chains. Only packets matching the explicit ICMP rules can survive.
 
 ---
 
@@ -900,7 +900,7 @@ Trying 10.9.0.11...
 ^C
 ```
 
-> 📌 **Summary:** Our router answers diagnostic pings cheerfully, but any attempt to connect to its management services is silently dropped.
+>  **Summary:** Our router answers diagnostic pings cheerfully, but any attempt to connect to its management services is silently dropped.
 
 #### Verifying Packet Counters Increment on the Router:
 
@@ -938,7 +938,7 @@ iptables -P OUTPUT ACCEPT
 iptables -P INPUT ACCEPT
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 The PDF asks: *(1) Can you ping the router? (2) Can you telnet into the router? Please report your observation and explain the purpose for each rule.*
 
@@ -960,7 +960,7 @@ The PDF asks: *(1) Can you ping the router? (2) Can you telnet into the router? 
 > **Context:**
 > Because the router sits between two networks, it has two network interfaces. We run `ip addr` to identify which interface faces the public side and which faces our internal banking vaults.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Network Interface:** A physical or virtual network card (e.g. `eth0`, `eth1`) that connects a computer to a subnet.
 - **CIDR Notation (`/24`):** Represents subnet mask `255.255.255.0` (256 host addresses).
@@ -969,7 +969,7 @@ The PDF asks: *(1) Can you ping the router? (2) Can you telnet into the router? 
 ip addr
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `ip addr`: Displays IP addresses and properties assigned to all active network interfaces.
 
@@ -980,7 +980,7 @@ eth0: inet 10.9.0.11/24       (External Facing Interface)
 eth1: inet 192.168.60.11/24   (Internal Facing Interface)
 ```
 
-> 📌 **Summary:** `eth0` is our external doorway, and `eth1` is our internal doorway.
+>  **Summary:** `eth0` is our external doorway, and `eth1` is our internal doorway.
 
 ---
 
@@ -989,7 +989,7 @@ eth1: inet 192.168.60.11/24   (Internal Facing Interface)
 > **Context:**
 > We need to protect the internal banking subnet (`192.168.60.0/24`). Outside hosts must NEVER be able to ping our internal database servers, but internal operators must be able to ping outside hosts. Because this traffic passes *through* the router, we enforce this on the `FORWARD` chain. We set the default policy to `DROP`, allow pings leaving `eth1` toward `eth0`, and allow the replies back from `eth0` into `eth1`.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`FORWARD` Chain:** The `iptables` chain for packets that enter through one network interface and leave through another (routed traffic).
 - **Directional Interfaces (`-i` and `-o`):** `-i` matches incoming interface; `-o` matches outgoing interface.
@@ -1001,7 +1001,7 @@ iptables -A FORWARD -i eth1 -o eth0 -p icmp --icmp-type echo-request -j ACCEPT
 iptables -A FORWARD -i eth0 -o eth1 -p icmp --icmp-type echo-reply -j ACCEPT
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `-P FORWARD DROP`: Blocks all routed traffic between subnets by default.
 - `-A FORWARD -i eth1 -o eth0 -p icmp --icmp-type echo-request -j ACCEPT`: Matches ICMP requests entering on internal card `eth1` and leaving on external card `eth0`.
@@ -1022,7 +1022,7 @@ iptables -A FORWARD -i eth0 -o eth1 -p icmp --icmp-type echo-reply -j ACCEPT
 ping -c 2 -W 2 192.168.60.5
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `-W 2`: Sets socket timeout to 2 seconds per probe, so the test doesn't hang unnecessarily waiting for dropped packets.
 
@@ -1072,7 +1072,7 @@ PING 10.9.0.5 (10.9.0.5) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.227/0.231/0.236/0.004 ms
 ```
 
-> 📌 **Summary:** Our internal banking nodes are completely invisible to outside ping scanners, while our internal administrators retain full outbound diagnostic capability.
+>  **Summary:** Our internal banking nodes are completely invisible to outside ping scanners, while our internal administrators retain full outbound diagnostic capability.
 
 #### Step 4: Resetting the forward table
 
@@ -1081,7 +1081,7 @@ iptables -F
 iptables -P FORWARD ACCEPT
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 The PDF asks: *Enforce 4 restrictions on ICMP traffic: (1) Outside hosts cannot ping internal hosts, (2) Outside hosts can ping the router, (3) Internal hosts can ping outside hosts, (4) All other packets between internal and external networks should be blocked.*
 
@@ -1102,7 +1102,7 @@ The PDF asks: *Enforce 4 restrictions on ICMP traffic: (1) Outside hosts cannot 
 > **Context:**
 > SecuVault compliance requires that external administrators can only access Telnet on Node 1 (`192.168.60.5:23`). Node 2 (`.6`) and Node 3 (`.7`) must be unreachable from the outside. Furthermore, internal machines must be blocked from initiating connections to external servers to prevent data exfiltration. Because connection tracking is forbidden in this task, we manually build two symmetric stateless rules: one for requests heading to port 23, and one for replies returning from port 23.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Stateless Two-Way Matching:** Because stateless firewalls have no memory, allowing a client to talk to a server requires two explicit rules: one for the request (destination port = server port) and one for the response (source port = server port).
 - **Egress Filtering:** Restricting traffic that leaves an internal network to prevent compromised hosts from connecting back to attacker command-and-control servers.
@@ -1118,7 +1118,7 @@ iptables -A FORWARD -i eth0 -o eth1 -p tcp -d 192.168.60.5 --dport 23 -j ACCEPT
 iptables -A FORWARD -i eth1 -o eth0 -p tcp -s 192.168.60.5 --sport 23 -j ACCEPT
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `-d 192.168.60.5 --dport 23`: Matches packets whose destination IP is `192.168.60.5` and destination port is `23`.
 - `-s 192.168.60.5 --sport 23`: Matches return packets whose source IP is `192.168.60.5` and source port is `23`.
@@ -1175,7 +1175,7 @@ Trying 10.9.0.5...
 ^C
 ```
 
-> 📌 **Summary:** Only the designated administrative server can be reached, while the other servers remain dark and data exfiltration is blocked.
+>  **Summary:** Only the designated administrative server can be reached, while the other servers remain dark and data exfiltration is blocked.
 
 #### Step 3: Reset
 
@@ -1184,7 +1184,7 @@ iptables -F
 iptables -P FORWARD ACCEPT
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 The PDF asks: *Protect TCP servers inside internal network: (1) Outside hosts can only access telnet on 192.168.60.5, (2) Outside hosts cannot access other internal servers, (3) Internal hosts can access all internal servers, (4) Internal hosts cannot access external servers, (5) Connection tracking is NOT allowed.*
 
@@ -1209,7 +1209,7 @@ The PDF asks: *Protect TCP servers inside internal network: (1) Outside hosts ca
 > **Context:**
 > ICMP has no connection handshake. How does the kernel track it? We send a single ping across the router and immediately dump the `conntrack` table to see what the kernel recorded.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`conntrack` Subsystem:** A kernel module that stores flow records in a hash table.
 - **Pseudo-Connection:** For stateless protocols like ICMP and UDP, `conntrack` invents a temporary artificial connection based on headers and timers.
@@ -1222,7 +1222,7 @@ ping -c 1 192.168.60.5
 conntrack -L -p icmp
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `conntrack -L`: Dumps the list of active connection tracking records from kernel memory.
 - `-p icmp`: Filters the output to display only ICMP flows.
@@ -1234,7 +1234,7 @@ icmp     1 29 src=10.9.0.5 dst=192.168.60.5 type=8 code=0 id=1234 src=192.168.60
 conntrack v1.4.5 (conntrack-tools): 1 flow entries have been shown.
 ```
 
-> 📌 **Summary:** The kernel matched the outgoing request (`type=8`) with the expected reply (`type=0`) using the ICMP `id=1234`. It keeps this temporary state alive for **30 seconds**.
+>  **Summary:** The kernel matched the outgoing request (`type=8`) with the expected reply (`type=0`) using the ICMP `id=1234`. It keeps this temporary state alive for **30 seconds**.
 
 ---
 
@@ -1243,7 +1243,7 @@ conntrack v1.4.5 (conntrack-tools): 1 flow entries have been shown.
 > **Context:**
 > UDP is connectionless. When an initial datagram passes through, what does `conntrack` do? We start a UDP listener with `nc -lu 9090`, send a message, and inspect the table.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`[UNREPLIED]` State:** Indicates that the firewall has seen a packet sent from client to server, but has not yet seen any packet returned from server to client.
 - **`nc` (Netcat):** The "Swiss Army knife" of networking; used to read and write data across network connections.
@@ -1261,7 +1261,7 @@ hello transaction
 conntrack -L -p udp
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `nc -lu 9090`: `-l` activates listen mode; `-u` specifies UDP mode on port 9090.
 - `nc -u 192.168.60.5 9090`: Connects to `192.168.60.5` on UDP port 9090.
@@ -1274,7 +1274,7 @@ udp      17 6 src=10.9.0.5 dst=192.168.60.5 sport=38888 dport=9090 [UNREPLIED] s
 conntrack v1.4.5 (conntrack-tools): 1 flow entries have been shown.
 ```
 
-> 📌 **Summary:** Because only one side has spoken, the entry is labeled `[UNREPLIED]` with a short **30-second** lifetime. Once the server sends a response back, the state becomes verified and the timer extends to **180 seconds**.
+>  **Summary:** Because only one side has spoken, the entry is labeled `[UNREPLIED]` with a short **30-second** lifetime. Once the server sends a response back, the state becomes verified and the timer extends to **180 seconds**.
 
 ---
 
@@ -1283,7 +1283,7 @@ conntrack v1.4.5 (conntrack-tools): 1 flow entries have been shown.
 > **Context:**
 > TCP has a formal 3-way handshake. We establish a connection with `nc` and inspect the table.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`ESTABLISHED [ASSURED]` State:** Indicates that both endpoints have exchanged valid packets and the 3-way handshake is verified.
 - **Session Timeout (432,000s):** Linux gives established TCP connections a 5-day timeout, assuming either side can idle before closing.
@@ -1301,7 +1301,7 @@ hello banking session
 conntrack -L -p tcp
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 The PDF asks: *For each experiment (ICMP, UDP, TCP), describe your observation along with your explanation. How long is each connection state kept?*
 
@@ -1315,7 +1315,7 @@ The PDF asks: *For each experiment (ICMP, UDP, TCP), describe your observation a
    - *Observation:* After the 3-way handshake (`SYN` → `SYN-ACK` → `ACK`), the entry is labeled `ESTABLISHED` and `[ASSURED]` with a timeout of **432,000 seconds (5 days)**. Upon connection teardown (`FIN`), it drops to `TIME_WAIT` (120s) and is purged.
    - *Explanation:* TCP has stateful semantics. The kernel tracks sequence numbers and handshake flags, maintaining the session in memory for up to 5 days of idle time.
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `nc -l 9090`: Listens on TCP port 9090.
 
@@ -1327,14 +1327,14 @@ tcp      6 431989 ESTABLISHED src=10.9.0.5 dst=192.168.60.5 sport=42726 dport=23
 conntrack v1.4.5 (conntrack-tools): 1 flow entries have been shown.
 ```
 
-> 📌 **Summary:** Once the 3-way handshake finishes, the flow is marked `ESTABLISHED [ASSURED]` with a **5-day (432,000 second)** lifetime. As soon as the session closes with `FIN` or `RST`, `conntrack` immediately cleans it up.
+>  **Summary:** Once the 3-way handshake finishes, the flow is marked `ESTABLISHED [ASSURED]` with a **5-day (432,000 second)** lifetime. As soon as the session closes with `FIN` or `RST`, `conntrack` immediately cleans it up.
 
 ---
 
 ---
 
 > [!IMPORTANT]
-> ## 📍 CURRENT LAB BOOKMARK: Task 3.B (Setting Up a Stateful Firewall)
+> ## [BOOKMARK] CURRENT LAB BOOKMARK: Task 3.B (Setting Up a Stateful Firewall)
 > - **Current Milestone:** Task 3.A completed (verified `conntrack` tracking tables for UDP and TCP flows).
 > - **Next Action:** Enter Router (`docksh 6f1e`) and deploy the 3 stateful `iptables` rules.
 > - **Target Container Status:**
@@ -1353,7 +1353,7 @@ conntrack v1.4.5 (conntrack-tools): 1 flow entries have been shown.
 > 2. External clients can only initiate `NEW` connections to Node 1 on port 23.
 > 3. Internal clients can initiate `NEW` connections to ANY external service. The firewall will automatically remember the session and permit the replies back in!
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`-m conntrack`:** An `iptables` extension that allows matching against the connection tracking state table.
 - **`--ctstate ESTABLISHED,RELATED`:** Matches packets that are part of an already verified bidirectional flow (`ESTABLISHED`) or a child flow like FTP data (`RELATED`).
@@ -1373,7 +1373,7 @@ iptables -A FORWARD -i eth0 -p tcp -d 192.168.60.5 --dport 23 --syn -m conntrack
 iptables -A FORWARD -i eth1 -p tcp --syn -m conntrack --ctstate NEW -j ACCEPT
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `-m conntrack --ctstate ESTABLISHED,RELATED`: Loads the `conntrack` matching engine and inspects state flags.
 - `--syn -m conntrack --ctstate NEW`: Ensures only legitimate connection initiation packets are permitted, rejecting out-of-order or spoofed packets.
@@ -1416,7 +1416,7 @@ telnet: Unable to connect to remote host: Connection timed out
 nc -zv 10.9.0.1 80
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `nc -zv 10.9.0.1 80`: `-z` specifies zero-I/O scan mode (attempts connection without sending data); `-v` provides verbose connection output.
 
@@ -1426,7 +1426,7 @@ nc -zv 10.9.0.1 80
 Connection to 10.9.0.1 80 port [tcp/http] succeeded!
 ```
 
-> 📌 **Summary:** Stateful inspection eliminated the return-traffic headache completely. Internal clients can browse anywhere, while outside adversaries remain locked out.
+>  **Summary:** Stateful inspection eliminated the return-traffic headache completely. Internal clients can browse anywhere, while outside adversaries remain locked out.
 
 #### Step 3: Cleanup
 
@@ -1444,7 +1444,7 @@ iptables -P FORWARD ACCEPT
 > **Context:**
 > An attacker on the external network (`10.9.0.5`) starts flooding our internal database with thousands of ping packets per minute to exhaust router CPU and choke network bandwidth. We configure token-bucket rate limiting on the router: allow an average of 10 packets per minute, tolerate a burst of 5 packets, and immediately drop everything else.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Rate Limiting:** Regulating the rate of incoming or outgoing packets.
 - **`-m limit` Extension:** Uses the Token Bucket algorithm to match packets up to a specific rate.
@@ -1461,7 +1461,7 @@ iptables -A FORWARD -s 10.9.0.5 -m limit --limit 10/minute --limit-burst 5 -j AC
 iptables -A FORWARD -s 10.9.0.5 -j DROP
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `-s 10.9.0.5`: Matches packets originating from source IP `10.9.0.5`.
 - `-m limit --limit 10/minute --limit-burst 5`: Matches as long as traffic does not exceed 10 packets per minute on average, with an initial burst tolerance of 5 packets.
@@ -1490,7 +1490,7 @@ ping 192.168.60.5
 64 bytes from 192.168.60.5: icmp_seq=17 ttl=63 time=0.178 ms   <-- Exactly 6 seconds later
 ```
 
-> 📌 **Summary:** The rate limiter perfectly absorbed the initial burst and throttled the flood down to exactly 1 packet every 6 seconds.
+>  **Summary:** The rate limiter perfectly absorbed the initial burst and throttled the flood down to exactly 1 packet every 6 seconds.
 
 ---
 
@@ -1505,7 +1505,7 @@ ping 192.168.60.5
 iptables -F
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 The PDF asks: *Conduct the experiment with and without the second rule, and then explain whether the second rule is needed or not, and why.*
 
@@ -1525,7 +1525,7 @@ The PDF asks: *Conduct the experiment with and without the second rule, and then
 > **Context:**
 > Month-end transaction volume is surging. Instead of letting Node 1 crash under the weight, we configure the router as a Layer-4 Load Balancer to spread incoming UDP transactions on port 8080 evenly across all 3 backend servers. We first open listeners on all 3 servers.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **Layer-4 Load Balancing:** Distributing network requests across multiple backend servers based on IP address and port numbers without inspecting application payload.
 
@@ -1540,7 +1540,7 @@ nc -luk 8080
 nc -luk 8080
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `nc -luk 8080`: `-l` listen mode; `-u` UDP; `-k` keep listening after client disconnects.
 
@@ -1556,7 +1556,7 @@ nc -luk 8080
 > - **Rule 2:** Only the remaining $2/3$ of packets reach this rule. To give Node 2 an equal share, Rule 2 matches every 2nd packet (`--every 2 --packet 0`). That takes half of the remaining $2/3$, which equals $1/3$ ($33.3\%$) of total traffic → forwarded to Node 2 (`192.168.60.6`).
 > - **Rule 3:** The remaining $1/3$ falls into the catch-all rule and is forwarded to Node 3 (`192.168.60.7`).
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`nat` Table & `PREROUTING` Chain:** Where Destination NAT must occur before the routing engine decides where to send the packet.
 - **`-j DNAT --to-destination`:** Rewrites the destination IP and port in the packet header.
@@ -1581,7 +1581,7 @@ iptables -t nat -A PREROUTING -p udp --dport 8080 \
          -j DNAT --to-destination 192.168.60.7:8080
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `-t nat -A PREROUTING`: Targets the `PREROUTING` chain in the `nat` table.
 - `-p udp --dport 8080`: Filters for UDP packets arriving on port 8080.
@@ -1601,7 +1601,7 @@ for i in {1..6}; do
 done
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `for i in {1..6}; do ... done`: Bash loop iterating numbers 1 through 6.
 - `echo "..." | nc -u -w 1 10.9.0.11 8080`: Pipes text into Netcat, transmitting over UDP (`-u`) with a 1-second timeout (`-w 1`).
@@ -1612,7 +1612,7 @@ done
 - **Node 2 (`.6`) console displays:** `Transaction Packet 2`, `Transaction Packet 5`
 - **Node 3 (`.7`) console displays:** `Transaction Packet 3`, `Transaction Packet 6`
 
-> 📌 **Summary:** Perfect round-robin rotation! Packets are distributed in exact 1-2-3 sequence.
+>  **Summary:** Perfect round-robin rotation! Packets are distributed in exact 1-2-3 sequence.
 
 ---
 
@@ -1626,7 +1626,7 @@ done
 > - **Rule 2:** The remaining traffic reaching Rule 2 is $2/3$. To take $1/3$ of the original traffic, Rule 2 must match with probability $P_2 = 0.50$ ($50\% \times 2/3 = 33.3\%$) → Node 2.
 > - **Rule 3:** The catch-all rule captures all remaining traffic ($100\%$) → Node 3.
 
-#### 📖 Terms & Concepts in this Step:
+#### Terms & Concepts in this Step:
 
 - **`--mode random`:** Uses the kernel's pseudo-random number generator to match each packet based on a specified probability between 0.0 and 1.0.
 
@@ -1649,7 +1649,7 @@ iptables -t nat -A PREROUTING -p udp --dport 8080 \
          -j DNAT --to-destination 192.168.60.7:8080
 ```
 
-#### ⚙️ Command & Flag Breakdown:
+#### Command & Flag Breakdown:
 
 - `--mode random --probability 0.3333333333`: 33.3% chance of matching this rule.
 - `--mode random --probability 0.50`: 50% chance of matching among the packets that reached this rule.
@@ -1681,7 +1681,7 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-### 📝 Lab Report
+### Lab Report
 
 The PDF asks: *Provide explanation for the load balancing rules in both nth mode and random mode.*
 

@@ -16,7 +16,7 @@ For authorized educational use only.
 
 ---
 
-## 📖 The SQL Injection Story: The Corporate Personnel System
+## The SQL Injection Story: The Corporate Personnel System
 
 ### Act 1 — The Corporate Employee Portal
 * The fictional company maintains an internal **Personnel Database System** at **`http://localhost:10080`** (`www.seed-server.com:10080`).
@@ -36,9 +36,9 @@ $sql = "SELECT * FROM credential WHERE Name='$username' AND Password='$password'
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Attacker as 🕵️ Attacker
-    participant Web as 🌐 Web App (localhost:10080)
-    participant DB as 🗄️ MySQL (sqllab_users)
+    actor Attacker as  Attacker
+    participant Web as  Web App (localhost:10080)
+    participant DB as  MySQL (sqllab_users)
 
     Attacker->>Web: 1. Input: admin'# (Password: dummy)
     Note over Web: Builds: SELECT * FROM credential WHERE Name='admin'#' AND Password='...'
@@ -49,7 +49,7 @@ sequenceDiagram
 
 ---
 
-## 🗄️ Database Forensics: Live Inspection
+## Database Forensics: Live Inspection
 
 Inspect the MySQL container to observe tables and record modifications:
 
@@ -63,7 +63,7 @@ docker exec mysql-10.9.0.6 mysql -u root -pdees sqllab_users -e "SELECT Eid, Nam
 
 ---
 
-## 🧪 Official Lab Tasks Walkthrough
+## [LAB] Official Lab Tasks Walkthrough
 
 ### Task 1 — Familiarization with MySQL CLI
 Log in to the database container and practice running standard queries:
@@ -97,7 +97,7 @@ SELECT * FROM employee WHERE Salary > 15000;
 
 ---
 
-## 🛡️ Step-by-Step Remediation: Parameterized Prepared Statements
+## Step-by-Step Remediation: Parameterized Prepared Statements
 
 The vulnerability is eliminated by compiling the SQL structure before binding data:
 
@@ -131,7 +131,7 @@ HOST MACHINE
 ```mermaid
 graph LR
     subgraph HOST["Host Machine (Windows)"]
-        Browser["🌐 Browser\nlocalhost:10080"]
+        Browser[" Browser\nlocalhost:10080"]
         Hosts["hosts file\n127.0.0.1 www.seed-server.com"]
     end
 
@@ -293,10 +293,10 @@ tail -f /var/log/apache2/access.log
 ping -c 3 10.9.0.6
 
 # Open an interactive MySQL session directly from inside the www container
-#   -h 10.9.0.6   : connect to the MySQL container by its internal IP
-#   -u root       : use the root database user
-#   -pdees        : password is 'dees' (set in docker-compose.yml)
-#   sqllab_users  : the target database containing the credential table
+# -h 10.9.0.6   : connect to the MySQL container by its internal IP
+# -u root       : use the root database user
+# -pdees        : password is 'dees' (set in docker-compose.yml)
+# sqllab_users  : the target database containing the credential table
 mysql -h 10.9.0.6 -u root -pdees sqllab_users
 ```
 
