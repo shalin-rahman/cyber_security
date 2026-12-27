@@ -15,46 +15,92 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "FINAL_EXAM_PREPARATION_GUIDE.md")
 OUT = os.path.join(HERE, "FINAL_EXAM_PREPARATION_GUIDE.html")
 
-CSS = """
-@page { size: A4; margin: 0.5in; }
-* { box-sizing: border-box; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body {
+def css(scale=1.0):
+    def pt(v):
+        return "{0:.2f}pt".format(v * scale)
+    return """
+@page {{ size: A4; margin: 0.4in; }}
+* {{ box-sizing: border-box; }}
+html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+body {{
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 9.3pt; line-height: 1.3; color: #111;
-  margin: 0; max-width: 7.5in;
+  font-size: {body}; line-height: 1.22; color: #111;
+  margin: 0; max-width: 7.7in;
+}}
+h1, h2, h3, h4 {{ line-height: 1.15; break-after: avoid; page-break-after: avoid; }}
+h1 {{ font-size: {h1}; margin: 7px 0 4px; padding-bottom: 2px;
+     border-bottom: 2px solid #333; }}
+h2 {{ font-size: {h2}; margin: 6px 0 3px; color: #1a3c6e; }}
+h3 {{ font-size: {h3}; margin: 5px 0 2px; color: #333; }}
+h4 {{ font-size: {h4}; margin: 4px 0 1px; }}
+p {{ margin: 2px 0; }}
+ul, ol {{ margin: 2px 0 2px 16px; padding: 0; }}
+li {{ margin: 0.5px 0; }}
+strong {{ color: #000; }}
+hr {{ border: 0; border-top: 1px solid #ccc; margin: 5px 0; }}
+code {{ font-family: Consolas, monospace; font-size: {code};
+       background: #f0f0f0; padding: 0 2px; border-radius: 2px; }}
+pre {{ background: #f6f6f6; border: 1px solid #ddd; border-radius: 3px;
+      padding: 4px 6px; margin: 3px 0; overflow-wrap: anywhere;
+      white-space: pre-wrap; break-inside: avoid; page-break-inside: avoid; }}
+pre code {{ background: none; font-size: {precode}; padding: 0; line-height: 1.2; }}
+table {{ border-collapse: collapse; width: 100%; margin: 3px 0; font-size: {table};
+        break-inside: avoid; page-break-inside: avoid; }}
+th, td {{ border: 1px solid #bbb; padding: 1.5px 4px; text-align: left;
+         vertical-align: top; }}
+th {{ background: #e8eef6; font-weight: 600; }}
+tr:nth-child(even) td {{ background: #fafafa; }}
+""".format(
+        body=pt(8.6), h1=pt(13), h2=pt(10.5), h3=pt(9.4), h4=pt(8.8),
+        code=pt(7.9), precode=pt(7.7), table=pt(8.1),
+    )
+
+
+# GitHub-style Markdown rendering: comfortable screen reading, looks like a
+# rendered .md file rather than a dense print sheet.
+CSS_READABLE = """
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 9.5pt; line-height: 1.6; color: #1f2328;
+  max-width: 900px; margin: 0 auto; padding: 32px 24px 64px;
 }
-h1, h2, h3, h4 { line-height: 1.2; break-after: avoid; page-break-after: avoid; }
-h1 { font-size: 14pt; margin: 10px 0 5px; padding-bottom: 3px;
-     border-bottom: 2px solid #333; }
-h2 { font-size: 11.5pt; margin: 9px 0 4px; color: #1a3c6e; }
-h3 { font-size: 10pt; margin: 7px 0 3px; color: #333; }
-h4 { font-size: 9.3pt; margin: 6px 0 2px; }
-p { margin: 3px 0; }
-ul, ol { margin: 3px 0 3px 18px; padding: 0; }
-li { margin: 1px 0; }
-strong { color: #000; }
-hr { border: 0; border-top: 1px solid #ccc; margin: 8px 0; }
-code { font-family: Consolas, monospace; font-size: 8.4pt;
-       background: #f0f0f0; padding: 0 2px; border-radius: 2px; }
-pre { background: #f6f6f6; border: 1px solid #ddd; border-radius: 3px;
-      padding: 5px 7px; margin: 4px 0; overflow-wrap: anywhere;
-      white-space: pre-wrap; break-inside: avoid; page-break-inside: avoid; }
-pre code { background: none; font-size: 8.2pt; padding: 0; line-height: 1.25; }
-table { border-collapse: collapse; width: 100%; margin: 4px 0; font-size: 8.6pt;
-        break-inside: avoid; page-break-inside: avoid; }
-th, td { border: 1px solid #bbb; padding: 2px 5px; text-align: left;
+h1, h2, h3, h4 { line-height: 1.25; margin: 12px 0 8px; font-weight: 600; }
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; margin-top: 16px; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 2em; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0; }
+strong { font-weight: 600; }
+em { color: #57606a; }
+hr { display: none; }
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+       font-size: 85%; background: rgba(175,184,193,.2);
+       padding: .2em .4em; border-radius: 6px; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 16px; margin: 0 0 16px;
+      overflow: auto; line-height: 1.45; }
+pre code { background: none; padding: 0; font-size: 85%; }
+table { border-collapse: collapse; margin: 0 0 16px; display: block;
+        width: max-content; max-width: 100%; overflow: auto; }
+th, td { border: 1px solid #d0d7de; padding: 6px 13px; text-align: left;
          vertical-align: top; }
-th { background: #e8eef6; font-weight: 600; }
-tr:nth-child(even) td { background: #fafafa; }
+th { background: #f6f8fa; font-weight: 600; }
+tr:nth-child(2n) td { background: #f6f8fa; }
 """
 
 
-def build(src, out, title):
+def build(src, out, title, scale=1.0, style="print"):
     md = io.open(src, encoding="utf-8").read()
     body = markdown.markdown(
         md, extensions=["tables", "fenced_code", "sane_lists", "attr_list"]
     )
+    sheet = CSS_READABLE if style == "readable" else css(scale)
     html = (
         "<!DOCTYPE html>\n<html lang=\"en\"><head>\n"
         "<meta charset=\"utf-8\">\n"
@@ -62,19 +108,20 @@ def build(src, out, title):
         "<title>" + title + "</title>\n"
         "<!-- Generated by build_print_html.py from the matching .md."
         " Edit the .md, not this file. -->\n"
-        "<style>" + CSS + "</style>\n</head>\n<body>\n" + body + "\n</body></html>\n"
+        "<style>" + sheet + "</style>\n</head>\n<body>\n" + body + "\n</body></html>\n"
     )
     io.open(out, "w", encoding="utf-8", newline="\n").write(html)
     print("wrote", out, "(" + str(len(html)) + " bytes)")
 
 
 TARGETS = {
-    "guide": (SRC, OUT, "Final Exam Preparation Guide"),
-    "notes": (
-        os.path.join(HERE, "FINAL_EXAM_QUICK_NOTES.md"),
-        os.path.join(HERE, "FINAL_EXAM_QUICK_NOTES.html"),
-        "Final Exam Quick Revision Notes",
-    ),
+    "guide": dict(
+        src=SRC, out=OUT, title="Final Exam Preparation Guide"),
+    "notes": dict(
+        src=os.path.join(HERE, "FINAL_EXAM_QUICK_NOTES.md"),
+        out=os.path.join(HERE, "FINAL_EXAM_QUICK_NOTES.html"),
+        title="Final Exam Quick Revision Notes",
+        style="readable"),
 }
 
 
@@ -82,7 +129,7 @@ def main():
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     keys = TARGETS.keys() if which == "all" else [which]
     for key in keys:
-        build(*TARGETS[key])
+        build(**TARGETS[key])
 
 
 if __name__ == "__main__":
