@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a broken lab setup, Docker build/networking issue, or documentation error.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Note that intentional vulnerabilities inside `lab/` are by design.
+  - type: input
+    id: lab_module
+    attributes:
+      label: Lab or File Path
+      description: Which lab directory or guide is affected?
+      placeholder: "e.g., lab/Web_ARP_Attack/ or lab/seed-web-security-docker/labs/01-sql-injection"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected error or behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Commands run, container/VM state, and relevant logs.
+      placeholder: |
+        1. Run `docker compose up -d`
+        2. Execute `...`
+        3. Observe error `...`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Host Environment
+      description: OS, Docker/Compose version, or SEED VM details.
+      placeholder: "e.g., Windows 11 + Docker Desktop 4.x / Ubuntu 20.04 SEED VM"
+    validations:
+      required: true

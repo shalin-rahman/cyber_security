@@ -122,6 +122,11 @@ TARGETS = {
         out=os.path.join(HERE, "FINAL_EXAM_QUICK_NOTES.html"),
         title="Final Exam Quick Revision Notes",
         style="readable"),
+    "qa": dict(
+        src=os.path.join(HERE, "FINAL_EXAM_QA.md"),
+        out=os.path.join(HERE, "FINAL_EXAM_QA.html"),
+        title="Final Exam Questions and Answers",
+        style="readable"),
 }
 
 
